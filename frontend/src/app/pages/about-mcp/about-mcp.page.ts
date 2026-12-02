@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DataMartMarkdownComponent } from '../../components/datamart-markdown/datamart-markdown.component';
+import { ApplicationStateService } from '../../services/application-state.service';
 
 @Component( {
     selector: 'about-mcp-page',
@@ -10,4 +11,8 @@ import { DataMartMarkdownComponent } from '../../components/datamart-markdown/da
         DataMartMarkdownComponent,
     ]
 } )
-export class AboutMcpPage {}
+export class AboutMcpPage {
+    applicationStateService = inject( ApplicationStateService )
+
+    readonly mcpBaseUrl = new URL( this.applicationStateService.environment.MCP_BASE_URL, document.baseURI ).href.replace( /\/$/, '' )
+}
