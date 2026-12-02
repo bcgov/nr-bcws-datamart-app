@@ -44,7 +44,7 @@ No authentication is required.
 
 ## MCP server endpoint
 
-`https://container-app-api-yujhzooydm766.bluewater-fbba4d31.canadacentral.azurecontainerapps.io/mcp`
+`{{ mcpBaseUrl }}`
 
 The way you add an MCP server depends on the client you are using.
 Refer to your client's documentation for instructions on adding a remote MCP server.
@@ -83,15 +83,15 @@ To use the MCP server, add the Weather DataMart MCP endpoint to an MCP-compatibl
 
 Add the Weather DataMart MCP server to your Visual Studio Code MCP configuration:
 
-{{'
+{{`
     {
         "servers": {
             "bcws-weather": {
-                "url": "[MCP server endpoint]"
+                "url": "${ mcpBaseUrl }"
             }
         }
     }
-'}}
+`}}
 
 After saving the configuration, follow the instructions in Visual Studio Code to start or enable the MCP server.
 
