@@ -11,4 +11,5 @@ export type Environment = {
     MCP_BASE_URL: string
     DOWNLOAD_BASE_URL: string
     MAX_DOWNLOAD_ROW_COUNT: number
+    CONTACT_EMAIL: string
 }

@@ -89,6 +89,17 @@
             </home-card>
         </div>
     </section>
+
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <p>If you have questions about weather stations or station data, or if you have trouble accessing the DataMart, email 
+            <nrcl-button 
+                [anchor]="'mailto:' + applicationStateService.environment.CONTACT_EMAIL"
+                [label]="applicationStateService.environment.CONTACT_EMAIL"
+                icon="email"
+            ></nrcl-button>
+        </p>
+    </section>
 </article>
 
 <app-footer></app-footer>
