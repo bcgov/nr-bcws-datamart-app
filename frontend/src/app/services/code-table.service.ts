@@ -168,8 +168,8 @@ export class CodeTableService {
     WEATHER_STATION_STATUS = new CodeTable([
         { code: "ACTIVE",       description: "Active" },
         { code: "ARCHIVED",     description: "Archived" },
-        { code: "DISABLED",     description: "Disabled" },
-        // { code: "PROJECT",      description: "Project" },
+        // { code: "DISABLED",     description: "Disabled" },
+        { code: "PROJECT",      description: "Project" },
         // { code: "TEST",         description: "Test" },
     ])
 }
