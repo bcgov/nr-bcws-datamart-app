@@ -10,4 +10,5 @@ export const environment: Environment = {
     MCP_BASE_URL: `https://${ HOST }/mcp`,
     DOWNLOAD_BASE_URL: `https://https://wildfiredatamart-int.nrs.gov.bc.ca/data-export`,
     MAX_DOWNLOAD_ROW_COUNT: 10000,
+    CONTACT_EMAIL: 'bcws.predictiveservices@gov.bc.ca'
 }

@@ -8,4 +8,5 @@ export const environment: Environment = {
     MCP_BASE_URL: 'mcp',
     DOWNLOAD_BASE_URL: 'data-export',
     MAX_DOWNLOAD_ROW_COUNT: 10000,
+    CONTACT_EMAIL: 'bcws.predictiveservices@gov.bc.ca'
 }
