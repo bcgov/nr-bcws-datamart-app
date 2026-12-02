@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DataMartMarkdownComponent } from '../../components/datamart-markdown/datamart-markdown.component';
+import { ApplicationStateService } from '../../services/application-state.service';
 
 @Component( {
     selector: 'about-graphql-page',
@@ -10,4 +11,8 @@ import { DataMartMarkdownComponent } from '../../components/datamart-markdown/da
         DataMartMarkdownComponent,
     ]
 } )
-export class AboutGraphqlPage {}
+export class AboutGraphqlPage {
+    applicationStateService = inject( ApplicationStateService )
+
+    readonly graphqlBaseUrl = new URL( this.applicationStateService.environment.GRAPHQL_BASE_URL, document.baseURI ).href.replace( /\/$/, '' )
+}
