@@ -146,12 +146,13 @@ export class StationSelectionContentMapComponent implements AfterViewInit, OnDes
     loadLayer( layerId: string, featureCollection: any ): Promise<void> {
         return Promise.resolve()
             .then( () => {
-                this.smk.$viewer.layerId[ layerId ].clear()
                 this.smk.$viewer.displayContext.layers.setItemVisible( layerId, true )
 
                 return this.smk.$viewer.refreshLayers()
             } )
             .then( () => {
+                // clear and load together, so overlapping calls can't leave duplicate markers
+                this.smk.$viewer.layerId[ layerId ].clear()
                 this.smk.$viewer.layerId[ layerId ].loadLayer( featureCollection )
 
                 this.stationLayer = {}
@@ -159,20 +160,25 @@ export class StationSelectionContentMapComponent implements AfterViewInit, OnDes
                     let key: string = featureLayer.feature.properties.WEATHER_STATION_GUID
                     this.stationLayer[ key ] = featureLayer
                 } )
+
+                // the markers are new, so highlight the active station again if it is still shown
+                if ( this.activeStationId ) this.toggleStationClass( this.activeStationId, 'active', true )
             } )
     }
 
     toggleStationActive( id: string|null, toggle: boolean ) {
-        if ( this.activeStationId ) this.stationLayer[ this.activeStationId ]._icon.classList.toggle( 'active', false )
-
-        if ( id && !this.stationLayer[ id ] ) return
-        if ( id ) this.stationLayer[ id ]._icon.classList.toggle( 'active', toggle )
+        if ( this.activeStationId ) this.toggleStationClass( this.activeStationId, 'active', false )
+        if ( id ) this.toggleStationClass( id, 'active', toggle )
         this.activeStationId = id
     }
 
     toggleStationSelected( id: string, toggle: boolean ) {
-        if ( !this.stationLayer[ id ] ) return
-        this.stationLayer[ id ]._icon.classList.toggle( 'selected', toggle )
+        this.toggleStationClass( id, 'selected', toggle )
+    }
+
+    // the station may have no marker, if it was removed by the current filter
+    private toggleStationClass( id: string, className: string, toggle: boolean ) {
+        this.stationLayer[ id ]?._icon?.classList.toggle( className, toggle )
     }
 
     private monitorPopupHost(popupHost: HTMLElement): void {
