@@ -8,21 +8,11 @@
         >
             <ng-container matColumnDef="date">
                 <mat-header-cell *matHeaderCellDef mat-sort-header="date">
-                    Date
+                    {{ dateHeader }}
                 </mat-header-cell>
 
                 <mat-cell *matCellDef="let row">
                     {{ row.date }}
-                </mat-cell>
-            </ng-container>
-
-            <ng-container matColumnDef="time">
-                <mat-header-cell *matHeaderCellDef mat-sort-header="time">
-                    Time
-                </mat-header-cell>
-
-                <mat-cell *matCellDef="let row">
-                    {{ row.time }}
                 </mat-cell>
             </ng-container>
 

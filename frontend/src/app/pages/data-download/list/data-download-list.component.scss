@@ -30,3 +30,14 @@
         }
     }
 }
+
+
+// hourly date column also shows the time and timezone, so needs more room
+:host(data-download-list-hourly) {
+    .nrcl-row-list-desktop .mat-mdc-table {
+        .mat-mdc-header-cell.mat-column-date, .mat-mdc-cell.mat-column-date {
+            flex-basis: 200px;
+            white-space: nowrap;
+        }
+    }
+}

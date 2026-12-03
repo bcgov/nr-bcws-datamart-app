@@ -44,6 +44,7 @@ export abstract class DataDownloadListBase<R> implements OnChanges, DownloadList
     @Output() isLoadingChange = new EventEmitter<boolean>() 
 
     displayedColumns: string[] = []    
+    dateHeader = 'Date'
     isMoreAvailable = true
     endCursor?: string
     rows: Partial<R>[] = []
