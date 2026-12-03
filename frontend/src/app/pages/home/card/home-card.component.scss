@@ -8,7 +8,7 @@
         display: flex;
         gap: 16px;
         text-decoration: none;
-        color: inherit;
+        color: #2D2D2D;
         cursor: pointer;
 
         .icon {
@@ -27,13 +27,15 @@
             border: 2px solid transparent;
 
             .nrcl-icon {
-                --nrcl-icon-normal-size: 50px;
+                --nrcl-icon-normal-size: 30px;
+                color: #474543;
             }
         }
 
         .prose {
-            h2 {
+            h3 {
                 margin: 0;
+                font-size: 18px;
             }
 
             ::ng-deep {

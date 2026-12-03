@@ -1,15 +1,29 @@
 :host {
+    color: #2D2D2D;
+
     datamart-header ::ng-deep {
-        padding: calc( 2 * var( --nrcl-gutter-space ) );
-        
+        padding: calc( 3 * var( --nrcl-gutter-space ) );
+        row-gap: var( --nrcl-gutter-space );
+
         .title h1 {
-            font-size: 40px;
+            font-size: 36px;
             font-weight: 800;
+            margin-bottom: var( --nrcl-gutter-space );
         }
 
         .actions {
             grid-row: 2;
             grid-column: 1;
+
+            .nrcl-button {
+                --nrcl-button-font-size: 18px;
+                --nrcl-button-font-weight: bold;
+                --nrcl-button-height: 40px;
+                --nrcl-button-normal-padding-horizontal: 10px;
+                --nrcl-button-icon-size: 30px;
+                --nrcl-icon-normal-size: 30px;
+
+            }
         }
     }
 
