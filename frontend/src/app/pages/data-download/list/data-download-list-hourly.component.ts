@@ -8,10 +8,10 @@ import { MatTableModule } from '@angular/material/table';
 import { ButtonComponent, GapComponent, RowListDesktopComponent } from '@bcgov/nr-ngx-component-lib';
 import { HourlyWeatherStation } from '../../../api-types';
 import { Result } from '../../../services/datamart-graphql-api.service';
-import { formatTableDate, formatTableTime } from '../../../util';
+import { formatTableDateTime, timeZoneCode } from '../../../util';
 import { DataDownloadListBase } from './data-download-list.base';
 
-export type TableRow = { date?: string, time?: string } & HourlyWeatherStation
+export type TableRow = { date?: string } & HourlyWeatherStation
 
 @Component({
     selector: 'data-download-list-hourly',
@@ -36,7 +36,6 @@ export class DataDownloadListHourlyComponent extends DataDownloadListBase<TableR
             
             this.displayedColumns = [
                 'date',
-                'time',
                 ...stationCols,
                 ...this.reportColumns.map( c => c.code ),
                 ...metadataCols
@@ -50,8 +49,7 @@ export class DataDownloadListHourlyComponent extends DataDownloadListBase<TableR
                 res.items = res.items.map( row => {
                     return {
                         ...row,
-                        date: formatTableDate( row.WEATHER_TIMESTAMP ),
-                        time: formatTableTime( row.WEATHER_TIMESTAMP ),
+                        date: formatTableDateTime( row.WEATHER_TIMESTAMP ),
                     } 
                 } )
 
@@ -60,6 +58,10 @@ export class DataDownloadListHourlyComponent extends DataDownloadListBase<TableR
     }
 
     sortRows() {
+        // the rows may span a daylight saving change, so show every code that applies
+        let codes = new Set( this.rows.map( r => timeZoneCode( r.WEATHER_TIMESTAMP ) ).filter( c => c ) )
+        this.dateHeader = `Date and Time (${ [ ...codes ].sort().join( '/' ) || timeZoneCode( new Date().toISOString() ) })`
+
         this.rows.sort( ( a, b ) => {
             let c1 = a.WEATHER_TIMESTAMP!.localeCompare( b.WEATHER_TIMESTAMP! ) 
             if ( c1 ) return c1

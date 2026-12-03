@@ -24,11 +24,20 @@ export function formatTableDate( val: Moment|string|undefined ): string|undefine
     return moment( val ).format( 'MMM D, y' )
 } 
 
-export function formatTableTime( val: Moment|string|undefined ): string|undefined {
+export function formatTableDateTime( val: Moment|string|undefined ): string|undefined {
     if ( !val ) return
 
-    return moment( val ).format( 'HH:mm' )
+    return moment( val ).format( 'MMM D, y HH:mm' )
 } 
+
+// short code of the local timezone at the given time, e.g. PST or PDT
+export function timeZoneCode( val: Moment|string|undefined ): string|undefined {
+    if ( !val ) return
+
+    return new Intl.DateTimeFormat( 'en-CA', { timeZoneName: 'short' } )
+        .formatToParts( moment( val ).toDate() )
+        .find( p => p.type == 'timeZoneName' )?.value
+}
 
 export function formatNumber( v: number ): string {
     let sv = String( v )
