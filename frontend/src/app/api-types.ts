@@ -59,7 +59,7 @@ export const WeatherStationDefs = [
         description: '', 
     },
     {   name: "SITE_TYPE_DESC", apiType: "String",
-        description: '', 
+        description: 'The descriptive name of the site type, such as “wx stn (cell)” or “External"', 
     },
     {   name: "INFLUENCING_ASPECT_CODE", apiType: "String",
         description: '', 

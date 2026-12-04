@@ -96,6 +96,7 @@ export class CodeTableService {
         { code: "OVER_WINTER_PRECIP_ADJ_IND",   description: "Overwinter precipitation gauge",          abbrev: 'opg' },
         { code: "LATITUDE",                     description: "Latitude",                                abbrev: 'lat',  style: 'numeric' },
         { code: "LONGITUDE",                    description: "Longitude",                               abbrev: 'long', style: 'numeric' },
+        { code: "SITE_TYPE_DESC",               description: "Site type",                               abbrev: 'st' },
     ])
 
     STATION_METADATA_COLUMNS = new CodeTableHeading([
