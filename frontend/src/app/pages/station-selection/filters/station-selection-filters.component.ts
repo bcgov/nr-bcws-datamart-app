@@ -60,7 +60,6 @@ export function initialFilter(): Filter {
         FilterSelectComponent,
         FilterContainerComponent,
         FormsModule,
-        ButtonComponent,
         MatInputModule,
         MatFormFieldModule,
     ]
