@@ -22,12 +22,13 @@ export class AboutRestDailyWeatherComponent {
         .map( f => `\`${ f.name }\` | ${ f.apiType } | ${ f.description }` )
         .join( '\n' )
 
-    // curl --url 'https://nr-bcws-datamart-app-int-api.azurewebsites.net/api/daily_weather?$filter=WEATHER_STATION_GUID%20eq%20%270xBA28973A0BC804EAE0531D09228E8C64%27%20and%20WEATHER_TIMESTAMP%20ge%202026-11-15T07:00:00.000Z%20and%20WEATHER_TIMESTAMP%20le%202026-11-16T07:00:00.000Z' | jq . 
+    // curl --url 'https://wildfiredatamart-int.nrs.gov.bc.ca/api/daily_weather?$filter=WEATHER_STATION_GUID%20eq%20%270xBA28973A0BC804EAE0531D09228E8C64%27%20and%20WEATHER_TIMESTAMP%20ge%202026-11-15T07:00:00.000Z%20and%20WEATHER_TIMESTAMP%20le%202026-11-16T07:00:00.000Z'
     example = {
         "value": [
             {
-                "DAILY_WEATHER_MEAS_GUID": "0x76F7AF012BCD4996B0942A1E4CDC2D85",
-                "WEATHER_STATION_GUID": "0xBA28973A0BC804EAE0531D09228E8C64",
+                "STATION_CODE": 1142,
+                "DAILY_WEATHER_MEAS_GUID": "<daily_weather_meas_guid>",
+                "WEATHER_STATION_GUID": "<weather_station_guid>",
                 "WEATHER_TIMESTAMP_MSEC": 1794772800000,
                 "WEATHER_TIMESTAMP": "2026-11-15 20:00:00.000000",
                 "DAILY_MEASUREMENT_TYPE_CODE": "ACTUAL",
@@ -58,10 +59,10 @@ export class AboutRestDailyWeatherComponent {
                 "ARCHIVED_IND": "Y",
                 "LAST_UPDATED_TIMESTAMP_MSEC": 1794837925316,
                 "LAST_UPDATED_TIMESTAMP": "2026-11-16 14:05:25.316000",
-                "CREATE_USER": "WFWX_FIREWEATHER_API",
-                "CREATE_DATE": "2026-11-15 13:05:36.000000",
-                "UPDATE_USER": "WFWX_WEATHER_API",
-                "UPDATE_DATE": "2026-11-16 07:05:25.000000"
+                // "CREATE_USER": "WFWX_FIREWEATHER_API",
+                // "CREATE_DATE": "2026-11-15 13:05:36.000000",
+                // "UPDATE_USER": "WFWX_WEATHER_API",
+                // "UPDATE_DATE": "2026-11-16 07:05:25.000000"
             }
         ]
     }

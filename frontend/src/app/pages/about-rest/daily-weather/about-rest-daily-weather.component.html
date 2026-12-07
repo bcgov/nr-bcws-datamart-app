@@ -19,12 +19,13 @@ Attribute | Type | Description
 -- | - | ----
 {{ attributes }}
 
+For definitions of the information about weather data returned by this endpoint, see [About weather data](about-weather-data). 
 
 ### Example 
 
 This request will retrieve daily weather data for a station within a specified date range.
 
-    GET /daily_weather?$filter=WEATHER_STATION_GUID eq '0xBA28973A0BC804EAE0531D09228E8C64' and WEATHER_TIMESTAMP ge 2026-11-15T07:00:00.000Z and WEATHER_TIMESTAMP le 2026-11-16T07:00:00.000Z
+    GET /daily_weather?$filter=STATION_CODE eq 1142 and WEATHER_TIMESTAMP ge 2026-11-15T07:00:00.000Z and WEATHER_TIMESTAMP le 2026-11-16T07:00:00.000Z
 
 The result of the request will be something like this.
 
