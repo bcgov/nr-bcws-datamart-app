@@ -97,7 +97,7 @@ export class DataMartMarkdownComponent implements OnInit {
             let total = colWidth.reduce( (a,v) => a+v, 0 )
             let styles = colWidth.map( (w,i) => `--col${ i + 1 }-width: ${ Math.floor(w/total*100) }%;`).join( '' )
 
-            return `<div style="${ styles }">${ table }</div>`
+            return `<div class="table-container" style="${ styles }">${ table }</div>`
         }
 
         this.markdownService.renderer.tablerow = function ( tokens ) {

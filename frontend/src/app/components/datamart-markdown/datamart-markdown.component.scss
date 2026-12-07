@@ -124,6 +124,12 @@
                 vertical-align: top;
                 line-height: 1.5;
             }
+
+            // wide tables scroll on their own rather than making the whole page scroll
+            .table-container {
+                max-width: 100%;
+                overflow-x: auto;
+            }
         }
     }
 }
