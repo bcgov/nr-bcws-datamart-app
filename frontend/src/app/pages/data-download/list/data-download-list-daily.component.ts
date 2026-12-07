@@ -8,7 +8,7 @@ import { MatTableModule } from '@angular/material/table';
 import { ButtonComponent, GapComponent, RowListDesktopComponent } from '@bcgov/nr-ngx-component-lib';
 import { DailyWeatherStation } from '../../../api-types';
 import { Result } from '../../../services/datamart-graphql-api.service';
-import { formatTableDate } from '../../../util';
+import { formatTableDateTime } from '../../../util';
 import { DataDownloadListBase } from './data-download-list.base';
 
 export type TableRow = { date?: string } & DailyWeatherStation
@@ -49,7 +49,7 @@ export class DataDownloadListDailyComponent extends DataDownloadListBase<TableRo
                 res.items = res.items.map( row => {
                     return {
                         ...row,
-                        date: formatTableDate( row.WEATHER_TIMESTAMP ),
+                        date: formatTableDateTime( row.WEATHER_TIMESTAMP ),
                     } 
                 } )
 
@@ -58,6 +58,8 @@ export class DataDownloadListDailyComponent extends DataDownloadListBase<TableRo
     }
 
     sortRows() {
+        this.updateDateHeader( this.rows.map( r => r.WEATHER_TIMESTAMP ) )
+
         this.rows.sort( ( a, b ) => {
             let c1 = a.WEATHER_TIMESTAMP!.localeCompare( b.WEATHER_TIMESTAMP! ) 
             if ( c1 ) return c1
