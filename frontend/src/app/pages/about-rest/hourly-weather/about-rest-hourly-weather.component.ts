@@ -35,8 +35,9 @@ export class AboutRestHourlyWeatherComponent {
     example = {
         "value": [
             {
-                "HOURLY_WEATHER_MEAS_GUID": "0x0D2F026BA80D4335BF9FEE2BD9F08C82",
-                "WEATHER_STATION_GUID": "0xBA28973A0BC804EAE0531D09228E8C64",
+                "STATION_CODE": 1142,
+                "HOURLY_WEATHER_MEAS_GUID": "<hourly_weather_meas_guid>",
+                "WEATHER_STATION_GUID": "<weather_station_guid>",
                 "WEATHER_TIMESTAMP_MSEC": 1794769200000,
                 "WEATHER_TIMESTAMP": "2026-11-15 19:00:00.000000",
                 "HOURLY_MEASUREMENT_TYPE_CODE": "ACTUAL",
@@ -91,10 +92,10 @@ export class AboutRestHourlyWeatherComponent {
                 "ARCHIVED_IND": "N",
                 "LAST_UPDATED_TIMESTAMP_MSEC": 1794852326409,
                 "LAST_UPDATED_TIMESTAMP": "2026-11-16 18:05:26.409000",
-                "CREATE_USER": "WFWX_WEATHER_API",
-                "CREATE_DATE": "2026-11-15 12:05:35.000000",
-                "UPDATE_USER": "WFWX_WEATHER_API",
-                "UPDATE_DATE": "2026-11-16 11:05:26.000000"
+                // "CREATE_USER": "WFWX_WEATHER_API",
+                // "CREATE_DATE": "2026-11-15 12:05:35.000000",
+                // "UPDATE_USER": "WFWX_WEATHER_API",
+                // "UPDATE_DATE": "2026-11-16 11:05:26.000000"
             },
             "...The rest of results have been clipped..."
         ]

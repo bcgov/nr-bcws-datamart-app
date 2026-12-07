@@ -9,16 +9,13 @@ Use the REST API to retrieve BC Wildfire Service weather station information and
 - [Overview](about-rest#overview)
 - [Getting started](about-rest#getting-started)
 - [Available endpoints](about-rest#available-endpoints)
-    - [`/daily_weather`](about-rest#daily-weather)
-    - [`/hourly_weather`](about-rest#hourly-weather)
-    - [`/weather_stations`](about-rest#weather-stations)
-    - [`/weather-stations/WEATHER_STATION_GUID/[station-id]`](about-rest#weather-stations-weather-station-guid-station-id)
 - [Pagination](about-rest#pagination)
 - [Sorting](about-rest#sorting)
 - [Searching and filtering](about-rest#searching-and-filtering)
 - [Date and time](about-rest#date-and-time)
 - [Response codes](about-rest#response-codes)
 - [OpenAPI specification](about-rest#openapi-specification)
+- [Related information](about-rest#related-information)
 
 ## Overview
 
@@ -26,9 +23,9 @@ The Weather DataMart REST API provides public access to BC Wildfire Service weat
 
 Use the REST API to retrieve:
 
+- Weather station information
 - Daily weather data
 - Hourly weather observations
-- Weather station information
 
 ## Getting started
 
@@ -51,22 +48,19 @@ The API supports GET requests. It does not provide endpoints for other request m
 
 ### Supported formats
 
-Endpoints accept and return:
+Endpoints accept and return JSON only:
 
 - `application/json`
-- `application/xml`
+
 
 ## Available endpoints
 
 
 Endpoint | Description
 - | -
+`/weather_stations` | Retrieve weather station information.
 `/daily_weather` | Retrieve daily weather data and fire weather indices.
 `/hourly_weather` | Retrieve hourly weather observations.
-`/weather_stations` | Retrieve weather station information.
-`/weather_stations/WEATHER_STATION_GUID/[station-id]` | Retrieve information for a specific weather station.
-
-All requests are **`GET`** 
 
 </datamart-markdown>
 
@@ -79,10 +73,10 @@ All requests are **`GET`**
 ## Pagination 
 
 The REST API uses pagination for endpoints that return large collections.
-This controlled by the `$first` and `$after` parameters in requests.
+This is controlled by the `$first` and `$after` parameters in requests.
 
-Use the `$first` to specify how many records from result set to return per page.
-The default for this parameter is `100`, use `-1` retrieve all records.
+Use the `$first` parameter to specify how many records from the result set to return per page.
+The default for this parameter is `100`, use `-1` to retrieve all records.
 
 If the request has more records to return than the max specified by `$first`, then the result will contain an attribute called `nextLink`.
 Use the value in `nextLink` in the `$after` parameter to get the next page of results.
@@ -105,7 +99,7 @@ For example:
 
 ## Searching and filtering
 
-Use the `$filter` paremeter to filter the result set of request.
+Use the `$filter` paremeter to filter the result set of the request.
 
 ### Comparison operators
 
@@ -124,7 +118,7 @@ Operator | Description
 
 ### Example:
 
-    $filter=stationCode eq 790 or station_code eq 391
+    GET /weather_stations?$filter=STATION_CODE eq 790 or STATION_CODE eq 391
 
 ### Quoted values
 
@@ -137,7 +131,7 @@ To include a literal backslash, use two backslashes (`\\`).
 
 Retrieve stations with an elevation greater than 100 metres
 
-    GET /weather_stations?$filter=elevation_m gt 100
+    GET /weather_stations?$filter=ELEVATION_M gt 100
 
 Retrieve daily data for stations 790 and 391 where the Buildup Index is between 100 and 150
 
@@ -167,12 +161,16 @@ Code | Description
 - | --
 `200` | Request successful.
 `400` | Bad request.
+`401` | Unauthorized request.
+`404` | Resource not found.
+
 
 ## OpenAPI specification
 
 An OpenAPI specification is available for developers:
 
 [{{ openApiUrl }}]({{ openApiUrl }})
+
 
 ## Related information
 

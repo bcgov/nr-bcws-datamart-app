@@ -1,12 +1,12 @@
 <datamart-markdown ngPreserveWhitespaces>
 
-## `/weather-stations`
+## `/weather_stations`
 
 Returns information about BC Wildfire Service weather stations.
 
 ### Request
 
-    GET /weather-stations
+    GET /weather_stations
 
 
 ### Attributes
@@ -18,16 +18,13 @@ Attribute | Type | Description
 -- | - | ----
 {{ attributes }}
 
+For definitions of the information about weather stations returned by this endpoint, see [About weather stations](about-weather-stations). 
 
 ### Example requests
 
 Retrieve station information for stations within a fire centre.
 
-    GET /weather_stations?$filter=FIRE_CENTRE_ORG_UNIT_IDENT eq 6
-
-Retrieve station information for active stations
-
-    GET /weather_stations?$filter=STATION_STATUS_CODE eq 'ACTIVE'
+    GET /weather_stations?$filter=FIRE_CENTRE_ORG_UNIT_IDENT eq 8
 
 Retrieve station information for specific station
 
@@ -39,27 +36,6 @@ Retrieve station information for specific station
 This request...
 
     GET /weather_stations?$filter=STATION_CODE eq 1142
-
-...will produce something like this response:
-
-{{ example | json | indent }}
-
-
-## `/weather-stations/WEATHER_STATION_GUID/[station-id]`
-
-Returns information about a specific BC Wildfire Service weather station.
-
-### Path parameter
-
-Parameter | Type | Description
--- | - | ----
-`station-id` | String | The globally unique identifier (GUID) for the weather station.
-
-### Example
-
-This request...
-
-    GET /weather_stations/WEATHER_STATION_GUID/0xBA28973A0BC804EAE0531D09228E8C64
 
 ...will produce something like this response:
 
