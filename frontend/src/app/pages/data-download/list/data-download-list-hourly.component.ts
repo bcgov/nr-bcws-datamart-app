@@ -8,7 +8,7 @@ import { MatTableModule } from '@angular/material/table';
 import { ButtonComponent, GapComponent, RowListDesktopComponent } from '@bcgov/nr-ngx-component-lib';
 import { HourlyWeatherStation } from '../../../api-types';
 import { Result } from '../../../services/datamart-graphql-api.service';
-import { formatTableDateTime, timeZoneCode } from '../../../util';
+import { formatTableDateTime } from '../../../util';
 import { DataDownloadListBase } from './data-download-list.base';
 
 export type TableRow = { date?: string } & HourlyWeatherStation
@@ -58,9 +58,7 @@ export class DataDownloadListHourlyComponent extends DataDownloadListBase<TableR
     }
 
     sortRows() {
-        // the rows may span a daylight saving change, so show every code that applies
-        let codes = new Set( this.rows.map( r => timeZoneCode( r.WEATHER_TIMESTAMP ) ).filter( c => c ) )
-        this.dateHeader = `Date and Time (${ [ ...codes ].sort().join( '/' ) || timeZoneCode( new Date().toISOString() ) })`
+        this.updateDateHeader( this.rows.map( r => r.WEATHER_TIMESTAMP ) )
 
         this.rows.sort( ( a, b ) => {
             let c1 = a.WEATHER_TIMESTAMP!.localeCompare( b.WEATHER_TIMESTAMP! ) 

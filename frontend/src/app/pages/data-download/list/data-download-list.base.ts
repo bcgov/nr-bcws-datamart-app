@@ -18,7 +18,7 @@ import { DatamartGraphqlApiService, Result } from '../../../services/datamart-gr
 import { DatamartRestApiService } from '../../../services/datamart-rest-api.service';
 import { SelectedWeatherStationsService } from '../../../services/selected-weather-stations.service';
 import { WeatherStationService } from '../../../services/weather-station.service';
-import { GENERIC_FAILURE } from '../../../util';
+import { GENERIC_FAILURE, timeZoneCode } from '../../../util';
 
 export interface DownloadList {
     refreshList(): Promise<void>
@@ -168,6 +168,12 @@ export abstract class DataDownloadListBase<R> implements OnChanges, DownloadList
     abstract getResourcePage( startDate: string, endDate: string, stationCodes: number[], fields: string[], metadataFields: string[], endCursor?: string ): Promise<Result<R>>
 
     abstract sortRows(): void
+
+    // the rows may span a daylight saving change, so show every code that applies
+    protected updateDateHeader( timestamps: ( string | undefined )[] ) {
+        let codes = new Set( timestamps.map( t => timeZoneCode( t ) ).filter( c => c ) )
+        this.dateHeader = `Date and Time (${ [ ...codes ].sort().join( '/' ) || timeZoneCode( new Date().toISOString() ) })`
+    }
 
     onLoadMoreClick() {
         this.nextListPage()
