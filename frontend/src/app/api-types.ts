@@ -125,7 +125,7 @@ export const WeatherStationDefs = [
         description: 'Indicates whether the station reports overwinter precipitation.', 
     },
     {   name: "PLUVIO_SNOW_GUAGE_IND", apiType: "String",
-        description: 'Indicates whether the station has a snow gauge.', 
+        description: '', 
     },
     {   name: "AUTO_UPDATE_LAT_LON_IND", apiType: "String",
         description: '', 

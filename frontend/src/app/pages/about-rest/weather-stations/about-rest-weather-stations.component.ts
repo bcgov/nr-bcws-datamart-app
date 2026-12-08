@@ -41,7 +41,7 @@ export class AboutRestWeatherStationsComponent {
                 "ZONE_ORG_UNIT_IDENTIFIER": 54,
                 "FIRE_ZONE": "South Island Zone",
                 "OVER_WINTER_PRECIP_ADJ_IND": "N",
-                "PLUVIO_SNOW_GUAGE_IND": "N",
+                // "PLUVIO_SNOW_GUAGE_IND": "N",
                 "LATITUDE": 50.0167,
                 "LONGITUDE": -128.1,
                 "ELEVATION_M": 1,
