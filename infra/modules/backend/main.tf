@@ -247,6 +247,19 @@ resource "azurerm_cdn_frontdoor_origin_group" "backend_download_origin_group" {
 
 }
 
+resource "azurerm_cdn_frontdoor_origin_group" "download_link_origin_group" {
+  count                    = var.enable_frontdoor ? 1 : 0
+  name                     = "${var.repo_name}-${var.app_env}-download-link-origin-group"
+  cdn_frontdoor_profile_id = var.backend_frontdoor_id
+  session_affinity_enabled = true
+
+  load_balancing {
+    sample_size                 = 4
+    successful_samples_required = 3
+  }
+
+}
+
 resource "azurerm_cdn_frontdoor_origin" "backend_app_service_origin" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-backend-origin"
@@ -280,7 +293,7 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_app_service_origin" {
 resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-download-link-origin"
-  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.backend_download_origin_group[0].id
+  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.download_link_origin_group[0].id
 
   host_name = "${var.download_blob_container_name}.blob.core.windows.net"
   http_port                      = 80
@@ -329,7 +342,7 @@ resource "azurerm_cdn_frontdoor_route" "download_link_route" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-download-link-fd"
   cdn_frontdoor_endpoint_id     = var.frontdoor_endpoint_id
-  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.backend_download_origin_group[0].id
+  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.download_link_origin_group[0].id
   cdn_frontdoor_origin_ids      = [azurerm_cdn_frontdoor_origin.backend_download_link_origin[0].id]
   cdn_frontdoor_custom_domain_ids = [
     var.frontdoor_custom_domain_id
