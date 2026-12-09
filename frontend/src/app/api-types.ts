@@ -15,6 +15,25 @@ export type FieldDef = {
     description: string
 }
 
+// entity name -> attribute name -> description, as published in the REST endpoint's OpenAPI document
+export type ApiDescriptions = { [ entity: string ]: { [ attribute: string ]: string } }
+
+// audit columns: CREATE_USER, CREATE_DATE, UPDATE_USER, UPDATE_DATE
+export function isAuditField( def: FieldDef ): boolean {
+    return /^(CREATE|UPDATE)_/.test( def.name )
+}
+
+// Replace the descriptions of defs with those from the OpenAPI document.
+// Hard-coded descriptions are kept for attributes the document leaves undescribed.
+export function applyApiDescriptions( defs: readonly FieldDef[], descriptions?: { [ attribute: string ]: string } ) {
+    if ( !descriptions ) return
+
+    defs.forEach( def => {
+        let description = descriptions[ def.name ]
+        if ( description ) ( def as FieldDef ).description = description
+    } )
+}
+
 //#######################################################################################################################
 
 // curl -v https://nr-bcws-datamart-app-int-api.azurewebsites.net/graphql \

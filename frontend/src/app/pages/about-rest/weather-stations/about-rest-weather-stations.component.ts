@@ -1,6 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { WeatherStationDefs } from '../../../api-types';
+import { WeatherStationDefs, isAuditField } from '../../../api-types';
 import { DataMartMarkdownComponent, IndentPipe } from '../../../components/datamart-markdown/datamart-markdown.component';
 import { ApplicationStateService } from '../../../services/application-state.service';
 
@@ -18,7 +18,7 @@ export class AboutRestWeatherStationsComponent {
     applicationStateService = inject( ApplicationStateService )
 
     attributes = WeatherStationDefs
-        .filter( f => f.description )
+        .filter( f => f.description && !isAuditField( f ) )
         .map( f => `\`${ f.name }\` | ${ f.apiType } | ${ f.description }` )
         .join( '\n' )
 

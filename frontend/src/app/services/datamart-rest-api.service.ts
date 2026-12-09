@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { ApplicationStateService } from './application-state.service';
-import { DailyWeather, HourlyWeather, WeatherStation } from '../api-types';
+import { ApiDescriptions, DailyWeather, HourlyWeather, WeatherStation } from '../api-types';
 
 export type FireCentre = {
     FIRE_CENTRE_CODE: string        // "0",
@@ -78,6 +78,29 @@ export class DatamartRestApiService {
         let url = `${ this.applicationStateService.environment.REST_BASE_URL }/org_units`
 
         return fetchAllPages<FireZone>( url, [], 20, 'getOrgUnits' )
+    }
+
+    // attribute descriptions for each entity, taken from the schemas in the OpenAPI document
+    getApiDescriptions(): Promise<ApiDescriptions> {
+        let url = `${ this.applicationStateService.environment.REST_BASE_URL }/openapi`
+
+        return fetchWithRetry( url, 'getApiDescriptions', 1 )
+            .then( res => res.json() )
+            .then( spec => {
+                let schemas: { [ entity: string ]: { properties?: { [ attribute: string ]: { description?: string } } } } = spec?.components?.schemas ?? {}
+                let out: ApiDescriptions = {}
+
+                Object.entries( schemas ).forEach( ( [ entity, schema ] ) => {
+                    out[ entity ] = {}
+
+                    Object.entries( schema.properties ?? {} ).forEach( ( [ attribute, prop ] ) => {
+                        let description = prop.description?.trim()
+                        if ( description ) out[ entity ][ attribute ] = description
+                    } )
+                } )
+
+                return out
+            } )
     }
 }
 

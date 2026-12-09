@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { CodeDescription } from '@bcgov/nr-ngx-component-lib';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { CollapsibleSectionComponent } from '../../../../components/collapsible-section/collapsible-section.component';
+import { CodeDescriptionHeading } from '../../../../services/code-table.service';
 
 @Component({
     selector: 'data-download-filter-checkboxes',
@@ -13,6 +14,7 @@ import { CollapsibleSectionComponent } from '../../../../components/collapsible-
         MatCheckboxModule,
         CollapsibleSectionComponent,
         FormsModule,
+        MatTooltipModule,
     ],
     host: {
         '[style.--rows]': 'rowCount'
@@ -20,7 +22,7 @@ import { CollapsibleSectionComponent } from '../../../../components/collapsible-
 })
 export class DataDownloadFilterCheckBoxesComponent implements OnInit {
     @Input() headerTitle?: string
-    @Input() fields?: CodeDescription[]
+    @Input() fields?: CodeDescriptionHeading[]
     @Input() value: string[] = []
     
     @Output() valueChange = new EventEmitter<string[]>()
