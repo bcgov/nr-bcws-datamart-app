@@ -277,22 +277,12 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_app_service_origin" {
   certificate_name_check_enabled = true
 }
 
-data "azurerm_storage_account" "blob_storage_account" {
-  name = var.storage_account_name
-  resource_group_name = var.storage_resource_group_name
-}
-
-data "azurerm_storage_container" "blob_storage_container" {
-  name = var.download_blob_container_name
-  storage_account_id = data.azurerm_storage_account.blob_storage_account.id
-}
-
 resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-download-link-origin"
   cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.backend_download_origin_group[0].id
 
-  host_name = data.azurerm_storage_container.blob_storage_container.url
+  host_name = "${var.download_blob_container_name}.blob.core.windows.net"
   http_port                      = 80
   https_port                     = 443
   enabled                        = true
