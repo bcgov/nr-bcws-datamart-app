@@ -523,6 +523,10 @@
           "primary-key": true
         },
         {
+          "name": "STATION_STATUS_CODE",
+          "description": "STATION_STATUS_CODE: Is a foreign key to STATION_STATUS_CODE: Station Status Code describes the status of a weather station. Values are: - Active - Disabled - Archived - Test - Project"
+        },
+        {
           "name": "STATION_CODE",
           "description": "Station Code is a unique number that has been assigned to the station as a means of identifying the station."
         },
@@ -617,6 +621,7 @@
               "fields": {
                 "include": [
                   "WEATHER_STATION_GUID",
+                  "STATION_STATUS_CODE",
                   "STATION_NAME",
                   "STATION_CODE",
                   "STATION_ACRONYM",
