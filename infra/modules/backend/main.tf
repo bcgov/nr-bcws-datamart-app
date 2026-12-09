@@ -162,6 +162,7 @@ module "download_api_site" {
 
     DATAMART_GRAPHQL_URL = "https://${module.backend_site.resource_uri}/graphql"
     DATAMART_TIMEOUT_SECONDS = tostring(var.datamart_timeout_seconds)
+    DOWNLOAD_LINK_URL = "https://${module.backend_site.resource_uri}/downloads"
     DOWNLOAD_SYNC_THRESHOLD  = tostring(var.download_sync_threshold)
     DOWNLOAD_PAGE_SIZE       = tostring(var.download_page_size)
     BC_NOTIFY_API_KEY        = var.bc_notify_api_key
@@ -276,6 +277,30 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_app_service_origin" {
   certificate_name_check_enabled = true
 }
 
+data "azurerm_storage_account" "blob_storage_account" {
+  name = var.storage_account_name
+  resource_group_name = var.resource_group_name
+}
+
+data "azurerm_storage_container" "blob_storage_container" {
+  name = var.download_blob_container_name
+  storage_account_id = data.azurerm_storage_account.blob_storage_account.id
+}
+
+resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
+  count                         = var.enable_frontdoor ? 1 : 0
+  name                          = "${var.repo_name}-${var.app_env}-download-link-origin"
+  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.backend_download_origin_group[0].id
+
+  host_name = data.azurerm_storage_container.blob_storage_container.url
+  http_port                      = 80
+  https_port                     = 443
+  enabled                        = true
+  priority                       = 1
+  weight                         = 1000
+  certificate_name_check_enabled = true
+}
+
 resource "azurerm_cdn_frontdoor_route" "backend_route" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-backend-fd"
@@ -305,6 +330,23 @@ resource "azurerm_cdn_frontdoor_route" "backend_download_route" {
 
   supported_protocols    = ["Http", "Https"]
   patterns_to_match      = ["/data-export"]
+  forwarding_protocol    = "HttpsOnly"
+  link_to_default_domain = true
+  https_redirect_enabled = true
+}
+
+resource "azurerm_cdn_frontdoor_route" "download_link_route" {
+  count                         = var.enable_frontdoor ? 1 : 0
+  name                          = "${var.repo_name}-${var.app_env}-download-link-fd"
+  cdn_frontdoor_endpoint_id     = var.frontdoor_endpoint_id
+  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.backend_download_origin_group[0].id
+  cdn_frontdoor_origin_ids      = [azurerm_cdn_frontdoor_origin.backend_download_link_origin[0].id]
+  cdn_frontdoor_custom_domain_ids = [
+    var.frontdoor_custom_domain_id
+  ]
+
+  supported_protocols    = ["Http", "Https"]
+  patterns_to_match      = ["/downloads"]
   forwarding_protocol    = "HttpsOnly"
   link_to_default_domain = true
   https_redirect_enabled = true
