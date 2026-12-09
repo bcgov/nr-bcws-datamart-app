@@ -1,0 +1,62 @@
+
+on:
+  release:
+    types: [prereleased]
+permissions:
+  id-token: write # This is required for requesting the JWT
+  contents: write # This is required for actions/checkout
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  tag-builds:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # This is required for requesting the JWT
+      contents: write # This is required for actions/checkout
+      packages: write
+    strategy:
+      matrix:
+        component-name: [
+          datamart-api,
+          download-api,
+          frontend
+        ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag relevant images
+        run: |
+          SHA_TAG=$(echo ${{ github.sha }} | cut -c1-7)
+          docker pull ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:$SHA_TAG
+          docker tag ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:$SHA_TAG ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:${{ github.event.release.tag_name }}
+          docker push ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:${{ github.event.release.tag_name }}
+
+  deploy-wfdlv:
+    needs: [tag-builds]
+    if: ${{ contains(github.event.release.tag_name, 'beta') }}
+    uses: ./.github/workflows/terragrunt-deploy.yml
+    secrets: inherit
+    with:
+      app_env: dlv
+      tag: ${{ github.event.release.tag_name }}
+      command: apply
+
+  deploy-wftst:
+    needs: [tag-builds]
+    if: ${{ contains(github.event.release.tag_name, '-rc') }}
+    uses: ./.github/workflows/terragrunt-deploy.yml
+    secrets: inherit
+    with:
+      app_env: tst
+      tag: ${{ github.event.release.tag_name }}
+      command: apply
