@@ -298,6 +298,10 @@ variable "download_queue_name" {
   type = string
 }
 
+variable "storage_resource_group_name" {
+  type = string
+}
+
 variable "download_queue_identity_id" {
   type = string
 }
