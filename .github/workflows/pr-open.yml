@@ -32,7 +32,7 @@ jobs:
     needs: [fork-gate]
     outputs:
       shaTag: ${{ steps.getShaTag.outputs.SHA_TAG }}
-    runs-on: ubntu-24.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Get SHA value
         id: getShaTag
