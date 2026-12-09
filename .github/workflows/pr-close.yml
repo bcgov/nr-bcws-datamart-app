@@ -42,14 +42,26 @@ jobs:
 
       - name: Run TFLint
         run: tflint --recursive -f compact
+
+  vars:
+    name: Get PR number to deploy
+    runs-on: ubuntu-latest
+    outputs:
+      SHA_TAG: ${{steps.get-vars.outputs.SHA_TAG}}
+    steps:
+      - uses: actions/checkout@v4
+      - id: get-vars
+        run: |
+          SHA_TAG=$(echo ${{ github.sha }} | cut -c1-7)
+          echo "SHA_TAG=$SHA_TAG" >> $GITHUB_OUTPUT
   deploy-to-int:
     if: github.event.pull_request.merged == true
     name: Deploy to int
     uses: ./.github/workflows/.deploy_stack.yml
-    needs: lint
+    needs: [lint, vars]
     with:
       command: apply
-      tag: ${{ github.event.number }}
+      tag: ${{ needs.vars.outputs.SHA_TAG }}
       app_env: int
     secrets: inherit
 
