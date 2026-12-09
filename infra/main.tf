@@ -184,6 +184,7 @@ module "backend" {
   
 
   storage_account_name = module.storage.storage_account_name
+  storage_resource_group_name = module.storage.resource_group_name
   download_queue_name  = module.storage.download_queue_name
   download_queue_identity_id = module.storage.download_queue_identity_id
   download_queue_identity_client_id = module.storage.download_queue_identity_client_id

@@ -279,7 +279,7 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_app_service_origin" {
 
 data "azurerm_storage_account" "blob_storage_account" {
   name = var.storage_account_name
-  resource_group_name = var.resource_group_name
+  resource_group_name = var.storage_resource_group_name
 }
 
 data "azurerm_storage_container" "blob_storage_container" {
