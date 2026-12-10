@@ -3,6 +3,10 @@ name: PR Close
 on:
   pull_request:
     types: [closed]
+
+env:
+  REGISTRY: ghcr.io
+
 concurrency:
   # Cancel in progress for PR open and close
   group: ${{ github.event.number }}
@@ -43,25 +47,40 @@ jobs:
       - name: Run TFLint
         run: tflint --recursive -f compact
 
-  vars:
-    name: Get PR number to deploy
-    runs-on: ubuntu-latest
+  get-sha:
+    name: Get SHA
     outputs:
-      SHA_TAG: ${{steps.get-vars.outputs.SHA_TAG}}
+      shaTag: ${{ steps.getShaTag.outputs.SHA_TAG }}
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - id: get-vars
+      - name: Get SHA value
+        id: getShaTag
         run: |
           SHA_TAG=$(echo ${{ github.sha }} | cut -c1-7)
           echo "SHA_TAG=$SHA_TAG" >> $GITHUB_OUTPUT
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag relevant images
+        run: |
+          SHA_TAG=$(echo ${{ github.sha }} | cut -c1-7)
+          docker pull ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:${{ github.event.number }}
+          docker tag ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:${{ github.event.number }} ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:$SHA_TAG
+          docker push ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:$SHA_TAG
+
   deploy-to-int:
     if: github.event.pull_request.merged == true
     name: Deploy to int
     uses: ./.github/workflows/.deploy_stack.yml
-    needs: [lint, vars]
+    needs: [lint, get-sha]
     with:
       command: apply
-      tag: ${{ needs.vars.outputs.SHA_TAG }}
+      tag: ${{ needs.get-sha.outputs.shaTag }}
       app_env: int
     secrets: inherit
 

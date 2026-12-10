@@ -2,7 +2,6 @@ name: PR
 
 on:
   pull_request:
-  workflow_dispatch:
 
 concurrency:
   # Cancel in progress for PR open and close
@@ -26,23 +25,9 @@ jobs:
         run: |
           echo "::error::This workflow does not build/deploy for PRs from forks. A maintainer must review the change and re-push it from an in-repo branch." >&2
           exit 1
-
-  get-sha:
-    name: Get SHA
-    needs: [fork-gate]
-    outputs:
-      shaTag: ${{ steps.getShaTag.outputs.SHA_TAG }}
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Get SHA value
-        id: getShaTag
-        run: |
-          SHA_TAG=$(echo ${{ github.sha }} | cut -c1-7)
-          echo "SHA_TAG=$SHA_TAG" >> $GITHUB_OUTPUT
           
-
   builds:
-    needs: [fork-gate, get-sha]
+    needs: [fork-gate]
     concurrency:
       # Cancel in progress for PR open and close
       group: builds-${{ github.event.number || 'latest' }}
@@ -50,9 +35,8 @@ jobs:
     uses: ./.github/workflows/.builds.yml
     with:
       tags: |
-        ${{ github.event.number || 'manual' }}
+        ${{ github.event.number }}
         manual-${{ github.run_number }}
-        ${{ needs.get-sha.outputs.shaTag }}
         latest
 
   plan-stack:
