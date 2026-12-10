@@ -547,8 +547,16 @@
           "description": "INFLUENCING_ASPECT_DESC is the display quality description of the code value."
         },
         {
+          "name": "FIRE_CENTRE_ORG_UNIT_IDENT",
+          "description": "Fire Centre Org Unit Identifier describes the fire centre the weather station is located in. Fire Centre Org Unit Identifier is a unique number assigned to the org unit that remains consistent across temporal periods. The geographic boundary of the org unit may change a bit over time, and the name of the org unit may change over time, but the business are still recognizes the org unit as being the same regardless of these minor changes. Thus the Org Unit Key is used to create a consistent key to reference the org unit across temporal periods, that does not change over time."
+        },
+        {
           "name": "FIRE_CENTRE",
           "description": ""
+        },
+        {
+          "name": "ZONE_ORG_UNIT_IDENTIFIER",
+          "description": "Zone Org Unit Identifier describes the zone the weather station is located in. Zone Org Unit Identifier is a unique number assigned to the org unit that remains consistent across temporal periods. The geographic boundary of the org unit may change a bit over time, and the name of the org unit may change over time, but the business are still recognizes the org unit as being the same regardless of these minor changes. Thus the Org Unit Key is used to create a consistent key to reference the org unit across temporal periods, that does not change over time."
         },
         {
           "name": "FIRE_ZONE",
@@ -626,7 +634,9 @@
                   "STATION_CODE",
                   "STATION_ACRONYM",
                   "SITE_TYPE_DESC",
+                  "FIRE_CENTRE_ORG_UNIT_IDENT",
                   "FIRE_CENTRE",
+                  "ZONE_ORG_UNIT_IDENTIFIER",
                   "FIRE_ZONE",
                   "LATITUDE",
                   "LONGITUDE",
