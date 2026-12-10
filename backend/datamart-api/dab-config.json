@@ -195,22 +195,6 @@
         {
           "name": "LAST_UPDATED_TIMESTAMP",
           "description": "Last Updated Timestamp is the UTC timestamp of when the record was last updated. The Last Updated Timestamp MSec column is the source of truth for the Last Updated Timestamp column. The UTC Timestamp is needed for compatibility with Jaspersoft reporting and GeoServer which cannot handle milliseconds past epoch."
-        },
-        {
-          "name": "CREATE_USER",
-          "description": "CREATE_USER is an audit column that indicates the user that created the record."
-        },
-        {
-          "name": "CREATE_DATE",
-          "description": "CREATE_DATE is the date and time the row of data was created."
-        },
-        {
-          "name": "UPDATE_USER",
-          "description": "UPDATE_USER is an audit column that indicates the user that updated the record."
-        },
-        {
-          "name": "UPDATE_DATE",
-          "description": "UPDATE_DATE is the date and time the row of data was updated."
         }
       ],
       "relationships": {
@@ -468,22 +452,6 @@
         {
           "name": "LAST_UPDATED_TIMESTAMP",
           "description": "Last Updated Timestamp is the UTC timestamp of when the record was last updated. The Last Updated Timestamp MSec column is the source of truth for the Last Updated Timestamp column. The UTC Timestamp is needed for compatibility with Jaspersoft reporting and GeoServer which cannot handle milliseconds past epoch."
-        },
-        {
-          "name": "CREATE_USER",
-          "description": "CREATE_USER is an audit column that indicates the user that created the record."
-        },
-        {
-          "name": "CREATE_DATE",
-          "description": "CREATE_DATE is the date and time the row of data was created."
-        },
-        {
-          "name": "UPDATE_USER",
-          "description": "UPDATE_USER is an audit column that indicates the user that updated the record."
-        },
-        {
-          "name": "UPDATE_DATE",
-          "description": "UPDATE_DATE is the date and time the row of data was updated."
         }
       ],
       "relationships": {
