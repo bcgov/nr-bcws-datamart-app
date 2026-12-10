@@ -15,6 +15,20 @@ export type FieldDef = {
     description: string
 }
 
+// entity name -> attribute name -> description, as published in the REST endpoint's OpenAPI document
+export type ApiDescriptions = { [ entity: string ]: { [ attribute: string ]: string } }
+
+// Replace the descriptions of defs with those from the OpenAPI document.
+// Hard-coded descriptions are kept for attributes the document leaves undescribed.
+export function applyApiDescriptions( defs: readonly FieldDef[], descriptions?: { [ attribute: string ]: string } ) {
+    if ( !descriptions ) return
+
+    defs.forEach( def => {
+        let description = descriptions[ def.name ]
+        if ( description ) ( def as FieldDef ).description = description
+    } )
+}
+
 //#######################################################################################################################
 
 // curl -v https://nr-bcws-datamart-app-int-api.azurewebsites.net/graphql \
@@ -163,18 +177,18 @@ export const WeatherStationDefs = [
     {   name: "LAST_UPDATED_TIMESTAMP_MSEC", apiType: "Decimal",
         description: '', 
     },
-    {   name: "CREATE_USER", apiType: "String",
-        description: '', 
-    },
-    {   name: "CREATE_DATE", apiType: "DateTime",
-        description: '', 
-    },
-    {   name: "UPDATE_USER", apiType: "String",
-        description: '', 
-    },
-    {   name: "UPDATE_DATE", apiType: "DateTime",
-        description: '', 
-    },
+    // {   name: "CREATE_USER", apiType: "String",
+    //     description: '', 
+    // },
+    // {   name: "CREATE_DATE", apiType: "DateTime",
+    //     description: '', 
+    // },
+    // {   name: "UPDATE_USER", apiType: "String",
+    //     description: '', 
+    // },
+    // {   name: "UPDATE_DATE", apiType: "DateTime",
+    //     description: '', 
+    // },
     // {   name: "daily_weather", apiType: "daily_weatherConnection",
     //     description: '', 
     // },
@@ -218,19 +232,19 @@ export const DailyWeatherDefs = [
         description: 'Air temperature.'
     },
     { name:"TEMPERATURE_MIN", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"TEMPERATURE_MAX", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"RELATIVE_HUMIDITY", apiType:"Float",
         description: 'Relative humidity.'
     },
     { name:"RELATIVE_HUMIDITY_MIN", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"RELATIVE_HUMIDITY_MAX", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"PRECIPITATION", apiType:"Float",
         description: 'Precipitation.'
@@ -242,10 +256,10 @@ export const DailyWeatherDefs = [
         description: 'Wind direction in degrees.'
     },
     { name:"ADJUSTED_WIND_SPEED", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"DAILY_SEVERITY_RATING", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"DROUGHT_CODE", apiType:"Float",
         description: 'Drought Code (DC).'
@@ -266,10 +280,10 @@ export const DailyWeatherDefs = [
         description: 'Danger Forest Index associated with the observation.'
     },
     { name:"DANGER_GRASSLAND_INDEX", apiType:"Long",
-        description: ''
+        description: '?'
     },
     { name:"DANGER_SCRUB_INDEX", apiType:"Long",
-        description: ''
+        description: '?'
     },
     { name:"FIRE_WEATHER_INDEX", apiType:"Float",
         description: 'Fire Weather Index (FWI).'
@@ -278,35 +292,35 @@ export const DailyWeatherDefs = [
         description: 'Initial Spread Index (ISI).'
     },
     { name:"MISSING_HOURLY_DATA_IND", apiType:"String",
-        description: ''
+        description: '?'
     },
     { name:"OBSERVATION_VALID_IND", apiType:"String",
-        description: ''
+        description: '?'
     },
     { name:"OBSERVATION_VALID_COMMENT", apiType:"String",
-        description: ''
+        description: '?'
     },
     { name:"ARCHIVED_IND", apiType:"String",
-        description: ''
+        description: '?'
     },
     { name:"LAST_UPDATED_TIMESTAMP_MSEC", apiType:"Decimal",
-        description: ''
+        description: '?'
     },
     { name:"LAST_UPDATED_TIMESTAMP", apiType:"DateTime",
-        description: ''
+        description: '?'
     },
-    { name:"CREATE_USER", apiType:"String",
-        description: ''
-    },
-    { name:"CREATE_DATE", apiType:"DateTime",
-        description: ''
-    },
-    { name:"UPDATE_USER", apiType:"String",
-        description: ''
-    },
-    { name:"UPDATE_DATE", apiType:"DateTime",
-        description: ''
-    },
+    // { name:"CREATE_USER", apiType:"String",
+    //     description: ''
+    // },
+    // { name:"CREATE_DATE", apiType:"DateTime",
+    //     description: ''
+    // },
+    // { name:"UPDATE_USER", apiType:"String",
+    //     description: ''
+    // },
+    // { name:"UPDATE_DATE", apiType:"DateTime",
+    //     description: ''
+    // },
     // { name:"station", apiType:"weather_stations",
     //     description: ''
     // },
@@ -346,13 +360,13 @@ export const HourlyWeatherDefs = [
         description: 'Indicates whether the observation is actual or manually entered.'
     },
     { name:"HOURLY_MEASUREMENT_TYPE_DESC", apiType:"String",
-        description: ''
+        description: 'Describes whether the observation is actual or manually entered.'
     },
     { name:"TEMPERATURE", apiType:"Float",
         description: 'Air temperature.'
     },
     { name:"BAROMETRIC_PRESSURE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"RELATIVE_HUMIDITY", apiType:"Float",
         description: 'Relative humidity.'
@@ -376,140 +390,140 @@ export const HourlyWeatherDefs = [
         description: 'Initial Spread Index (ISI).'
     },
     { name:"OBSERVATION_VALID_IND", apiType:"String",
-        description: ''
+        description: '?'
     },
     { name:"OBSERVATION_VALID_COMMENT", apiType:"String",
-        description: ''
+        description: '?'
     },
     { name:"ADJUSTED_WIND_SPEED", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"BATTERY_SUPPLY_CURRENT", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"BATTERY_SUPPLY_VOLTAGE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"FUEL_STICK_MOISTURE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"FUEL_STICK_TEMPERATURE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"PRECIP_PLUVIO_1_STATUS", apiType:"Float",
-        description: ''
+        description: 'Pluvio 1 precipitation status'
     },
     { name:"PRECIP_PLUVIO_1_TOTAL", apiType:"Float",
-        description: ''
+        description: 'Pluvio 1 precipitation total (mm)'
     },
     { name:"PRECIP_PLUVIO_2_STATUS", apiType:"Float",
-        description: ''
+        description: 'Pluvio 2 precipitation status'
     },
     { name:"PRECIP_PLUVIO_2_TOTAL", apiType:"Float",
-        description: ''
+        description: 'Pluvio 2 precipitation total (mm)'
     },
     { name:"PRECIP_RIT_STATUS", apiType:"Float",
-        description: ''
+        description: 'RIT precipitation status'
     },
     { name:"PRECIP_RIT_TOTAL", apiType:"Float",
-        description: ''
+        description: 'RIT precipitation total'
     },
     { name:"PRECIP_RGT", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"PRECIP_PC2_STATUS", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"PRECIP_PC2_TOTAL", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"RELATIVE_HUMIDITY_HOURLY_AVG", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"RN_1_PLUVIO_1", apiType:"Float",
-        description: ''
+        description: 'Pluvio 1 RN'
     },
     { name:"RN_1_PLUVIO_2", apiType:"Float",
-        description: ''
+        description: 'Pluvio 2 RN'
     },
     { name:"RN_1_RIT", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"RN_1_PC2", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"SNOW_DEPTH", apiType:"Float",
-        description: ''
+        description: 'Snow depth'
     },
     { name:"SNOW_DEPTH_QUALITY", apiType:"Float",
-        description: ''
+        description: 'Snow depth quality'
     },
     { name:"SOLAR_RADIATION_CM3", apiType:"Float",
-        description: ''
+        description: 'Solar Radiation CM3'
     },
     { name:"SOLAR_RADIATION_LICOR", apiType:"Float",
-        description: ''
+        description: 'Solar Radiation Licor'
     },
     { name:"SOLAR_SUPPLY_CURRENT", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"SOLAR_SUPPLY_VOLTAGE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"TEMPERATURE_HOURLY_AVERAGE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"WIND_SPEED_HOURLY_AVERAGE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"WIND_DIRECTION_HOURLY_AVERAGE", apiType:"Float",
-        description: ''
+        description: '>'
     },
     { name:"WIND_SPEED_MAX_10_MINUTE", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"WIND_GUST", apiType:"Float",
         description: 'Maximum wind gust during the previous hour.'
     },
     { name:"SOIL_MOISTURE_PROBE_1", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"SOIL_MOISTURE_PROBE_2", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"SOIL_MOISTURE_PROBE_3", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"SOIL_TEMPERATURE_PROBE_1", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"SOIL_TEMPERATURE_PROBE_2", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"SOIL_TEMPERATURE_PROBE_3", apiType:"Float",
-        description: ''
+        description: '?'
     },
     { name:"ARCHIVED_IND", apiType:"String",
-        description: ''
+        description: '?'
     },
     { name:"LAST_UPDATED_TIMESTAMP_MSEC", apiType:"Decimal",
-        description: ''
+        description: '?'
     },
     { name:"LAST_UPDATED_TIMESTAMP", apiType:"DateTime",
-        description: ''
+        description: '?'
     },
-    { name:"CREATE_USER", apiType:"String",
-        description: ''
-    },
-    { name:"CREATE_DATE", apiType:"DateTime",
-        description: ''
-    },
-    { name:"UPDATE_USER", apiType:"String",
-        description: ''
-    },
-    { name:"UPDATE_DATE", apiType:"DateTime",
-        description: ''
-    },
+    // { name:"CREATE_USER", apiType:"String",
+    //     description: ''
+    // },
+    // { name:"CREATE_DATE", apiType:"DateTime",
+    //     description: ''
+    // },
+    // { name:"UPDATE_USER", apiType:"String",
+    //     description: ''
+    // },
+    // { name:"UPDATE_DATE", apiType:"DateTime",
+    //     description: ''
+    // },
     // { name:"station", apiType:"weather_stations",
     //     description: ''
     // },

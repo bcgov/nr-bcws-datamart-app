@@ -16,6 +16,9 @@
             <mat-checkbox 
                 [(ngModel)]="checkbox[ field.code ]"
                 (change)="onCheckboxChange()"
+                [matTooltip]="field.definition ?? ''"
+                matTooltipPosition="above"
+                matTooltipShowDelay="500"
             >{{ field.description }}</mat-checkbox>
         }
     </div>

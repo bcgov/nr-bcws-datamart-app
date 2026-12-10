@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { DatamartRestApiService, FireZone } from './datamart-rest-api.service';
+import { ApiDescriptions } from '../api-types';
 
 @Injectable({
     providedIn: 'root',
@@ -172,6 +173,21 @@ export class CodeTableService {
         { code: "PROJECT",      description: "Project" },
         // { code: "TEST",         description: "Test" },
     ])
+
+    // Set the definition of each column from the OpenAPI document.
+    // The combined headings share item objects with their parts, so every heading sees the definitions.
+    applyApiDescriptions( descriptions: ApiDescriptions ) {
+        let apply = ( heading: CodeTableHeading, entity: string ) => {
+            heading.items.forEach( item => {
+                let definition = descriptions[ entity ]?.[ item.code ]
+                if ( definition ) item.definition = definition
+            } )
+        }
+
+        apply( this.DAILY_WEATHER_COLUMNS, 'daily_weather' )
+        apply( this.HOURLY_WEATHER_COLUMNS, 'hourly_weather' )
+        apply( this.STATION_METADATA_COLUMNS, 'weather_stations' )
+    }
 }
 
 
@@ -221,8 +237,9 @@ export class CodeTable {
 
 
 export type CodeDescriptionHeading = CodeDescription & { 
-    abbrev: string, 
-    style?: string 
+    abbrev: string,
+    style?: string,
+    definition?: string     // full description from the OpenAPI document, populated at startup
 }
 
 class CodeTableHeading extends CodeTable {
