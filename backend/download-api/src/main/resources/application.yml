@@ -15,6 +15,7 @@ download:
   storage-account-name: ${DOWNLOAD_STORAGE_ACCOUNT_NAME:}
   queue-client-id: ${DOWNLOAD_QUEUE_CLIENT_ID:}
   blob-client-id: ${DOWNLOAD_BLOB_CLIENT_ID:}
+  blob-container-name: ${DOWNLOAD_BLOB_CONTAINER_NAME:downloads}
   blob-host: ${DOWNLOAD_BLOB_HOST:}
   sas-expiry-days: 7
 
