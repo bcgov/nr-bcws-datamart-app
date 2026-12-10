@@ -39,8 +39,8 @@ public class DownloadJobProcessorService {
     @Value("${bc.notify.download-link-url}")
     private String downloadLinkUrl;
 
-    @Value("${download.blob-container-name}") 
-    private String containerName;
+    @Value("${download.blob-host}") 
+    private String blobHost;
 
     public DownloadJobProcessorService(
         DatamartApiClient datamartApiClient,
@@ -110,7 +110,7 @@ public class DownloadJobProcessorService {
 
             logger.info("Created ZIP file {} ({} bytes) containing {} CSV files", zipFile, Files.size(zipFile), csvFiles.size());
 
-            String downloadUrl = blobStorageService.uploadFile(zipFile).replace("https://" + containerName + ".blob.core.windows.net", downloadLinkUrl);
+            String downloadUrl = blobStorageService.uploadFile(zipFile).replace("https://" + blobHost, downloadLinkUrl);
 
             logger.info("Uploaded ZIP {}. Download URL: {}", zipFile.getFileName(), downloadUrl);
 
