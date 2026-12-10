@@ -10,6 +10,12 @@ $color-hover-background-color: #d7d7d7;
     height: 100%;
     overflow: hidden;
 
+    // Keep the unchecked checkbox box white regardless of the row's background
+    // (checked state colours are set globally in styles/main.scss)
+    ::ng-deep .mat-mdc-checkbox .mdc-checkbox__background {
+        background-color: $color-background-color;
+    }
+
     .header {
         flex-grow: 0;
         flex-shrink: 0;
