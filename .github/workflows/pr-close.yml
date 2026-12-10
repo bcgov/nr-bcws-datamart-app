@@ -47,10 +47,17 @@ jobs:
       - name: Run TFLint
         run: tflint --recursive -f compact
 
-  get-sha:
+  get-and-tag-sha:
     name: Get SHA
     outputs:
       shaTag: ${{ steps.getShaTag.outputs.SHA_TAG }}
+    strategy:
+      matrix:
+        include:
+          # The backend contains one folder per API. The image is published as ghcr.io/<owner>/<repo>/datamart-api.
+          - package: datamart-api
+          - package: download-api
+          - package: frontend
     runs-on: ubuntu-24.04
     steps:
       - name: Get SHA value
@@ -69,18 +76,18 @@ jobs:
       - name: Tag relevant images
         run: |
           SHA_TAG=$(echo ${{ github.sha }} | cut -c1-7)
-          docker pull ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:${{ github.event.number }}
-          docker tag ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:${{ github.event.number }} ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:$SHA_TAG
-          docker push ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.component-name }}:$SHA_TAG
+          docker pull ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.package }}:${{ github.event.number }}
+          docker tag ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.package }}:${{ github.event.number }} ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.package }}:$SHA_TAG
+          docker push ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.package }}:$SHA_TAG
 
   deploy-to-int:
     if: github.event.pull_request.merged == true
     name: Deploy to int
     uses: ./.github/workflows/.deploy_stack.yml
-    needs: [lint, get-sha]
+    needs: [lint, get-and-tag-sha]
     with:
       command: apply
-      tag: ${{ needs.get-sha.outputs.shaTag }}
+      tag: ${{ needs.get-and-tag-sha.outputs.shaTag }}
       app_env: int
     secrets: inherit
 
