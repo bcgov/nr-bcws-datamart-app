@@ -52,6 +52,10 @@ variable "download_queue_retry_backoff_minutes" {
   type = number
 }
 
+variable "download_blob_storage_account_id" {
+  type = string
+}
+
 variable "download_blob_container_name" {
   type = string
 }

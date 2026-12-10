@@ -188,6 +188,7 @@ module "backend" {
   download_queue_name  = module.storage.download_queue_name
   download_queue_identity_id = module.storage.download_queue_identity_id
   download_queue_identity_client_id = module.storage.download_queue_identity_client_id
+  download_blob_storage_account_id = module.storage.storage_account_id
   download_blob_identity_id        = module.storage.download_blob_identity_id
   download_blob_identity_client_id = module.storage.download_blob_identity_client_id
   download_blob_container_name     = module.storage.download_blob_container_name

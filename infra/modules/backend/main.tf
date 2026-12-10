@@ -295,13 +295,21 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   name                          = "${var.repo_name}-${var.app_env}-download-link-origin"
   cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.download_link_origin_group[0].id
 
-  host_name = var.download_blob_host
+  host_name                      = var.download_blob_host
+  origin_host_header             = var.download_blob_host
   http_port                      = 80
   https_port                     = 443
   enabled                        = true
   priority                       = 1
   weight                         = 1000
   certificate_name_check_enabled = true
+
+  private_link {
+    request_message        = "Request access for Private Link Origin CDN Frontdoor"
+    target_type            = "blob"
+    location               = var.location
+    private_link_target_id = var.download_blob_storage_account_id
+  }
 }
 
 resource "azurerm_cdn_frontdoor_route" "backend_route" {
@@ -349,7 +357,7 @@ resource "azurerm_cdn_frontdoor_route" "download_link_route" {
   ]
 
   supported_protocols    = ["Http", "Https"]
-  patterns_to_match      = ["/downloads"]
+  patterns_to_match      = ["/datamart-packages/*"]
   forwarding_protocol    = "HttpsOnly"
   link_to_default_domain = true
   https_redirect_enabled = true
