@@ -56,6 +56,9 @@ variable "download_blob_container_name" {
   type = string
 }
 
+variable "download_blob_host" {
+  type = string
+}
 
 variable "bc_notify_api_key" {
   description = "BC Notify API key passed to the Download API as the BC_NOTIFY_API_KEY app setting."

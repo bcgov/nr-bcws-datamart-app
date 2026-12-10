@@ -295,7 +295,7 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   name                          = "${var.repo_name}-${var.app_env}-download-link-origin"
   cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.download_link_origin_group[0].id
 
-  host_name = "${var.download_blob_container_name}.blob.core.windows.net"
+  host_name = var.download_blob_host
   http_port                      = 80
   https_port                     = 443
   enabled                        = true
