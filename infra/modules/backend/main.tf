@@ -291,6 +291,8 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_app_service_origin" {
   certificate_name_check_enabled = true
 }
 
+
+
 resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-download-link-origin"
@@ -312,6 +314,28 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
     private_link_target_id = var.download_blob_storage_account_id
   }
 }
+
+### Grant access to private link
+### Alternative, currently in use, is to grant private link access manually
+# data "azurerm_storage_account" "download_blob_storage_account" {
+#   name                     = substr(lower(replace("${var.app_name}st", "-", "")), 0, 24)
+#   resource_group_name      = azurerm_resource_group.storage.name
+# }
+
+# resource "azurerm_storage_account_network_rules" "example" {
+#   storage_account_id = azurerm_storage_account.download_blob_storage_account.id
+
+#   default_action             = "deny"
+
+#   private_link_access {
+#     endpoint_resource_id = azurerm_cdn_frontdoor_origin.backend_download_link_origin.id
+#   }
+
+#   private_link_access {
+#     endpoint_resource_id = module.download_api_site.resource_id
+#   }
+
+# }
 
 resource "azurerm_cdn_frontdoor_route" "backend_route" {
   count                         = var.enable_frontdoor ? 1 : 0
