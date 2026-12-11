@@ -110,7 +110,11 @@ public class DownloadJobProcessorService {
 
             logger.info("Created ZIP file {} ({} bytes) containing {} CSV files", zipFile, Files.size(zipFile), csvFiles.size());
 
-            String downloadUrl = blobStorageService.uploadFile(zipFile).replace("https://" + blobHost, downloadLinkUrl);
+            String downloadUrl = blobStorageService.uploadFile(zipFile);
+
+            if (!blobHost.isBlank() && blobHost != null && downloadLinkUrl != null && !downloadLinkUrl.isBlank()) {
+                downloadUrl = downloadUrl.replace("https://" + blobHost, downloadLinkUrl);
+            }
 
             logger.info("Uploaded ZIP {}. Download URL: {}", zipFile.getFileName(), downloadUrl);
 

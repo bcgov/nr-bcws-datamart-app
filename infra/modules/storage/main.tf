@@ -16,6 +16,14 @@ resource "azurerm_storage_account" "app" {
 
   min_tls_version          = "TLS1_2"
 
+  network_rules {
+    default_action = "deny"
+    private_link_access {
+      endpoint_resource_id = var.frontdoor_resource_id
+    }
+  }
+  
+
   tags = var.common_tags
 }
 
