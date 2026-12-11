@@ -11,7 +11,6 @@ permissions:
   id-token: write # This is required for requesting the JWT
   contents: write # This is required for actions/checkout
   packages: write
-  attestations: write
 jobs:
   # https://github.com/bcgov/action-builder-ghcr
   builds:
