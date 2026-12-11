@@ -36,8 +36,8 @@ public class DownloadJobProcessorService {
     private final EmailService emailService;
 
     
-    @Value("${bc.notify.download-link-url}")
-    private String downloadLinkUrl;
+    @Value("${bc.notify.download-link-hostname}")
+    private String downloadLinkHost;
 
     @Value("${download.blob-host}") 
     private String blobHost;
@@ -112,8 +112,8 @@ public class DownloadJobProcessorService {
 
             String downloadUrl = blobStorageService.uploadFile(zipFile);
 
-            if (!blobHost.isBlank() && blobHost != null && downloadLinkUrl != null && !downloadLinkUrl.isBlank()) {
-                downloadUrl = downloadUrl.replace("https://" + blobHost, downloadLinkUrl);
+            if (!blobHost.isBlank() && blobHost != null && downloadLinkHost != null && !downloadLinkHost.isBlank()) {
+                downloadUrl = downloadUrl.replace(blobHost, downloadLinkHost);
             }
 
             logger.info("Uploaded ZIP {}. Download URL: {}", zipFile.getFileName(), downloadUrl);

@@ -162,7 +162,7 @@ module "download_api_site" {
 
     DATAMART_GRAPHQL_URL = "https://${module.backend_site.resource_uri}/graphql"
     DATAMART_TIMEOUT_SECONDS = tostring(var.datamart_timeout_seconds)
-    DOWNLOAD_LINK_URL = var.enable_frontdoor ? var.download_vanity_hostname : ""
+    DOWNLOAD_LINK_HOST = var.enable_frontdoor ? var.download_vanity_host : ""
     DOWNLOAD_SYNC_THRESHOLD  = tostring(var.download_sync_threshold)
     DOWNLOAD_PAGE_SIZE       = tostring(var.download_page_size)
     BC_NOTIFY_API_KEY        = var.bc_notify_api_key

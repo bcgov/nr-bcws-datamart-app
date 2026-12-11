@@ -192,7 +192,7 @@ module "backend" {
   download_blob_identity_client_id = module.storage.download_blob_identity_client_id
   download_blob_container_name     = module.storage.download_blob_container_name
   download_blob_host               = "${module.storage.storage_account_name}.blob.core.windows.net"
-  download_vanity_hostname         = var.enable_frontdoor ? module.frontdoor[0].vanity_hostname : ""
+  download_vanity_host             = var.enable_frontdoor ? module.frontdoor[0].vanity_hostname : ""
 
   download_scheduler_enabled                  = var.download_scheduler_enabled
   download_scheduler_cron                     = var.download_scheduler_cron

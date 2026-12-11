@@ -64,7 +64,7 @@ variable "download_blob_host" {
   type = string
 }
 
-variable "download_vanity_hostname" {
+variable "download_vanity_host" {
   type = string
 }
 
