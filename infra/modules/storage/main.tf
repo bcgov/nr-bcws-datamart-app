@@ -15,7 +15,7 @@ resource "azurerm_storage_account" "app" {
   account_replication_type = "LRS"
 
   min_tls_version          = "TLS1_2"
-
+  
   tags = var.common_tags
 }
 
@@ -23,7 +23,6 @@ resource "azurerm_storage_queue" "download_jobs" {
   name               = "download-jobs-${var.app_env}"
   storage_account_id = azurerm_storage_account.app.id
 }
-
 resource "azurerm_user_assigned_identity" "download_queue" {
   name                = "${var.app_name}-download-queue-mi"
   resource_group_name = azurerm_resource_group.storage.name

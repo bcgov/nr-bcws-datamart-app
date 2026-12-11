@@ -28,3 +28,8 @@ output "frontdoor_custom_domain_id" {
   description = "ID for the custom domain"
   value = azurerm_cdn_frontdoor_custom_domain.vanity_url.id
 }
+
+output "vanity_hostname" {
+  description = "hostname for vanity url"
+  value = azurerm_cdn_frontdoor_custom_domain.vanity_url.host_name
+}

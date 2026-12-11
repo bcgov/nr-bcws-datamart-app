@@ -16,6 +16,7 @@ download:
   queue-client-id: ${DOWNLOAD_QUEUE_CLIENT_ID:}
   blob-client-id: ${DOWNLOAD_BLOB_CLIENT_ID:}
   blob-container-name: ${DOWNLOAD_BLOB_CONTAINER_NAME:downloads}
+  blob-host: ${DOWNLOAD_BLOB_HOST:}
   sas-expiry-days: 7
 
   # Local development / Azurite
@@ -33,6 +34,7 @@ bc:
   notify:
     api-key: ${BC_NOTIFY_API_KEY:}
     email-endpoint: ${BC_NOTIFY_EMAIL_ENDPOINT:https://notify.digital.gov.bc.ca/api/v1/notifysimple/email}
+    download-link-host: ${DOWNLOAD_LINK_HOST:}
     admin-email: ${BC_NOTIFY_ADMIN_EMAIL:wfwx_team@vividsolutions.microsoftonline.com}
     templates:
       download-success: ${BC_NOTIFY_DOWNLOAD_SUCCESS_TEMPLATE_ID:9f259dcf-92c9-4254-b2dd-6eb175126805}

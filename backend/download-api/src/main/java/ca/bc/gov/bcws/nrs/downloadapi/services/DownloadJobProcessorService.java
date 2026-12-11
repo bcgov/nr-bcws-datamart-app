@@ -10,6 +10,7 @@ import java.io.IOException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 
@@ -33,6 +34,13 @@ public class DownloadJobProcessorService {
     private final ZipService zipService;
     private final BlobStorageService blobStorageService;
     private final EmailService emailService;
+
+    
+    @Value("${bc.notify.download-link-hostname}")
+    private String downloadLinkHost;
+
+    @Value("${download.blob-host}") 
+    private String blobHost;
 
     public DownloadJobProcessorService(
         DatamartApiClient datamartApiClient,
@@ -103,6 +111,10 @@ public class DownloadJobProcessorService {
             logger.info("Created ZIP file {} ({} bytes) containing {} CSV files", zipFile, Files.size(zipFile), csvFiles.size());
 
             String downloadUrl = blobStorageService.uploadFile(zipFile);
+
+            if (!blobHost.isBlank() && blobHost != null && downloadLinkHost != null && !downloadLinkHost.isBlank()) {
+                downloadUrl = downloadUrl.replace(blobHost, downloadLinkHost);
+            }
 
             logger.info("Uploaded ZIP {}. Download URL: {}", zipFile.getFileName(), downloadUrl);
 
