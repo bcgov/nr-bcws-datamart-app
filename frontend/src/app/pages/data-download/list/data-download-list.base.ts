@@ -45,7 +45,7 @@ export abstract class DataDownloadListBase<R> implements OnChanges, DownloadList
 
     displayedColumns: string[] = []    
     dateHeader = 'Date'
-    isMoreAvailable = true
+    isMoreAvailable = false
     endCursor?: string
     rows: Partial<R>[] = []
     totalRowCount?: number
