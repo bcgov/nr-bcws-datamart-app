@@ -45,7 +45,7 @@ export abstract class DataDownloadListBase<R> implements OnChanges, DownloadList
 
     displayedColumns: string[] = []    
     dateHeader = 'Date'
-    isMoreAvailable = true
+    isMoreAvailable = false
     endCursor?: string
     rows: Partial<R>[] = []
     totalRowCount?: number
@@ -172,7 +172,7 @@ export abstract class DataDownloadListBase<R> implements OnChanges, DownloadList
     // the rows may span a daylight saving change, so show every code that applies
     protected updateDateHeader( timestamps: ( string | undefined )[] ) {
         let codes = new Set( timestamps.map( t => timeZoneCode( t ) ).filter( c => c ) )
-        this.dateHeader = `Date and Time (${ [ ...codes ].sort().join( '/' ) || timeZoneCode( new Date().toISOString() ) })`
+        this.dateHeader = `Date and time (${ [ ...codes ].sort().join( '/' ) || timeZoneCode( new Date().toISOString() ) })`
     }
 
     onLoadMoreClick() {
