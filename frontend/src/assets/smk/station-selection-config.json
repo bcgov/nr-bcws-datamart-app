@@ -10,7 +10,7 @@
             ],
             "zoom": 6
         },
-        "baseMap": "bc-basemap"
+        "baseMap": "bc-basemap-hillshade"
     },
     "layers": [
         {
