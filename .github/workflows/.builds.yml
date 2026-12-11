@@ -36,5 +36,7 @@ jobs:
           context: ${{ matrix.build_context }}
           file: ${{ matrix.build_file }}
           tags: ${{ inputs.tags }}
-          triggers: ('${{ matrix.build_context }}/' '.github/workflows/.builds.yml')
+          triggers: |
+            ${{ matrix.build_context }}/
+            .github/workflows/.builds.yml
           tag_fallback: latest
