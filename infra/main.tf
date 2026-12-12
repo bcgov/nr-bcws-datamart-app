@@ -152,6 +152,7 @@ module "backend" {
   app_env                                 = var.app_env
   app_name                                = var.app_name
   app_service_sku_name_backend            = var.app_service_sku_name_backend
+  app_service_sku_name_download_api       = var.app_service_sku_name_download_api
   app_service_subnet_id                   = module.network.app_service_subnet_id
   appinsights_connection_string           = module.monitoring.appinsights_connection_string
   appinsights_instrumentation_key         = module.monitoring.appinsights_instrumentation_key

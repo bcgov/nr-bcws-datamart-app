@@ -16,6 +16,23 @@ module "backend_plan" {
   enable_telemetry = var.enable_telemetry
 }
 
+module "download_api_plan" {
+  source  = "Azure/avm-res-web-serverfarm/azurerm"
+  version = "2.0.8"
+
+  name                   = "${var.app_name}-download-api-asp"
+  parent_id              = var.resource_group_id
+  location               = var.location
+  os_type                = "Linux"
+  sku_name               = var.app_service_sku_name_download_api
+  worker_count           = var.app_service_plan_download_api_worker_count
+  zone_balancing_enabled = false
+  tags                   = var.common_tags
+
+  enable_telemetry = var.enable_telemetry
+}
+
+
 module "backend_site" {
   source  = "Azure/avm-res-web-site/azurerm"
   version = "0.24.1"
