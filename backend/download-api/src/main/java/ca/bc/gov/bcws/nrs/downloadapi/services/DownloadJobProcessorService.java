@@ -36,7 +36,7 @@ public class DownloadJobProcessorService {
     private final EmailService emailService;
 
     
-    @Value("${bc.notify.download-link-hostname}")
+    @Value("${bc.notify.download-link-host}")
     private String downloadLinkHost;
 
     @Value("${download.blob-host}") 
