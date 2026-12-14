@@ -183,7 +183,7 @@ resource "azurerm_cdn_frontdoor_firewall_policy" "unified_firewall_policy" {
   managed_rule {
     type    = "Microsoft_DefaultRuleSet"
     version = "2.1"
-    action  = "Block"
+    action  = "Log"
     
     override {
       rule_group_name = "MS-ThreatIntel-SQLI"
