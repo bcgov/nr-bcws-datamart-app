@@ -49,7 +49,7 @@ module "frontend_site" {
     always_on                               = true
     container_registry_use_managed_identity = local.frontend_registry_is_acr
     minimum_tls_version                     = "1.3"
-    health_check_path                       = "/"
+    health_check_path                       = "/health"
     ftps_state                              = "Disabled"
 
     ip_restriction_default_action = var.enable_frontdoor ? "Deny" : "Allow"

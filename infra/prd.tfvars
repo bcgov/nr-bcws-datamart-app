@@ -3,4 +3,4 @@
 # NO SECRETS OR SENSITIVE VALUES SHOULD BE STORED IN THESE FILES
 # ========================================================================================================
 
-log_level = "Error"
+log_level = "Warning"
