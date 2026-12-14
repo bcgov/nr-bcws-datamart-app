@@ -13,8 +13,8 @@ permissions:
   packages: write
 jobs:
   # https://github.com/bcgov/action-builder-ghcr
-  builds:
-    name: Builds
+  build-apis:
+    name: Build APIs
     runs-on: ubuntu-24.04
     strategy:
       matrix:
@@ -26,9 +26,6 @@ jobs:
           - package: download-api
             build_context: backend/download-api
             build_file: backend/download-api/Dockerfile
-          - package: frontend
-            build_context: frontend
-            build_file: frontend/Dockerfile
     timeout-minutes: 10
     steps:
       - uses: bcgov/actions/builder@v0.17.1
@@ -42,11 +39,16 @@ jobs:
             .github/workflows/.builds.yml
           tag_fallback: latest
 
+  build-frontend:
+    name: Build Frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
         # Builder does not consistently detect changes to frontend html files - therefore, trigger automatically
       - uses: bcgov/actions/builder@v0.17.1
         with:
           package: frontend
           context: frontend
-          file: frontend.dockerfile
+          file: frontend/Dockerfile
           tags: ${{ inputs.tags }}
           tag_fallback: latest

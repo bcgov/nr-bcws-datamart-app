@@ -90,7 +90,7 @@ module "frontend_site" {
       application_logs = {
         default = {
           file_system = {
-            level = "${var.log_level}"
+            level = var.log_level
           }
         }
       }

@@ -105,7 +105,7 @@ module "backend_site" {
         default = {
           file_system = {
             # "Off" hides container stdout and stderr from the portal Log stream, which is where Data API builder writes its logs.
-            level = "${var.log_level}"
+            level = var.log_level
           }
         }
       }
@@ -219,7 +219,7 @@ module "download_api_site" {
       application_logs = {
         default = {
           file_system = {
-            level = "${var.log_level}"
+            level = var.log_level
           }
         }
       }
