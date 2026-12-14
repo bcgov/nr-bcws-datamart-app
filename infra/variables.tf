@@ -115,10 +115,22 @@ variable "app_service_plan_worker_count" {
   default = 1
 }
 
+variable "backend_autoscale_max" {
+  description = "Maximum instances backend can scale to"
+  type = number
+  default = 10
+}
+
 variable "app_service_plan_download_api_worker_count" {
   description = "Number of workers to run by default for download API service plan"
   type = number
   default = 1
+}
+
+variable "download_api_autoscale_max" {
+  description = "Maximum instances download api can scale to"
+  type = number
+  default = 10
 }
 
 variable "app_service_sku_name_frontend" {
@@ -219,6 +231,12 @@ variable "enable_app_service_backend" {
 variable "frontend_image" {
   description = "The image for the Frontend container"
   type        = string
+}
+
+variable "frontend_autoscale_max" {
+  description = "Maximum instances frontend can scale to"
+  type = number
+  default = 5
 }
 
 # Container Apps Configuration (optional, alongside App Service)
@@ -346,6 +364,12 @@ variable "location" {
   description = "Azure region for resources"
   type        = string
   default     = "Canada Central"
+}
+
+variable "log_level" {
+  description = "Log level"
+  type = string
+  default = "debug"
 }
 
 variable "log_analytics_retention_days" {

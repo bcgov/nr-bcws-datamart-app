@@ -115,6 +115,7 @@ module "frontend" {
   appinsights_instrumentation_key       = module.monitoring.appinsights_instrumentation_key
   appinsights_resource_id               = module.monitoring.appinsights_resource_id
   common_tags                           = var.common_tags
+  log_level                             = var.log_level
   enable_frontdoor                      = var.enable_frontdoor
   vivid_cidr                            = var.vivid_cidr
   frontend_frontdoor_id                 = var.enable_frontdoor ? module.frontdoor[0].frontdoor_id : null
@@ -156,8 +157,10 @@ module "backend" {
   app_service_subnet_id                   = module.network.app_service_subnet_id
   appinsights_connection_string           = module.monitoring.appinsights_connection_string
   appinsights_instrumentation_key         = module.monitoring.appinsights_instrumentation_key
+  backend_autoscale_max                   = var.backend_autoscale_max
   backend_subnet_id                       = module.network.app_service_subnet_id
   common_tags                             = var.common_tags
+  log_level                               = var.log_level
   enable_frontdoor                        = var.enable_frontdoor
   vivid_cidr                              = var.vivid_cidr
   fabric_sql_connection_string            = local.fabric_sql_connection_string
@@ -177,6 +180,7 @@ module "backend" {
   datamart_timeout_seconds               = var.datamart_timeout_seconds
   download_sync_threshold                = var.download_sync_threshold
   download_page_size                     = var.download_page_size
+  download_api_autoscale_max             = var.download_api_autoscale_max
   bc_notify_api_key                      = var.bc_notify_api_key
   bc_notify_email_endpoint               = var.bc_notify_email_endpoint
   bc_notify_download_success_template_id = var.bc_notify_download_success_template_id

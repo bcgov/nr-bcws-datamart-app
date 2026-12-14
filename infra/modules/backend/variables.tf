@@ -99,8 +99,6 @@ variable "bc_notify_download_failure_template_id" {
   default     = ""
 }
 
-
-
 variable "datamart_timeout_seconds" {
   description = "Timeout in seconds for calls to Datamart API."
   type        = number
@@ -117,6 +115,12 @@ variable "app_name" {
   description = "The base name of the application. Used for naming Azure resources."
   type        = string
   nullable    = false
+}
+
+variable "log_level" {
+  description = "Log level"
+  type = string
+  default = "debug"
 }
 
 variable "app_service_sku_name_backend" {
@@ -205,6 +209,17 @@ variable "enable_backend_autoscale" {
   default     = true
 }
 
+variable "backend_autoscale_max" {
+  description = "Maximum number of backend instances to run"
+  type = number
+  default = 10
+}
+
+variable "download_api_autoscale_max" {
+  description = "Maximum number of download API instances to run"
+  type = number
+  default = 10
+}
 variable "backend_subnet_id" {
   description = "The subnet ID for the backend App Service."
   type        = string

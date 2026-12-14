@@ -37,6 +37,12 @@ variable "common_tags" {
   default     = {}
 }
 
+variable "log_level" {
+  description = "Log level"
+  type = string
+  default = "debug"
+}
+
 variable "container_registry_url" {
   description = "The URL of the container registry to pull images from."
   type        = string
@@ -65,6 +71,18 @@ variable "frontend_image" {
     condition     = can(regex(":[^:/]+$", var.frontend_image))
     error_message = "frontend_image must include an explicit tag, e.g. 'ghcr.io/org/repo:tag'."
   }
+}
+
+variable "enable_frontend_autoscale" {
+  description = "Whether to autoscale the frontend"
+  type        = boolean
+  default    = true
+}
+
+variable "frontend_autoscale_max" {
+  description = "Maximum instances frontend can scale to"
+  type = number
+  default = 5
 }
 
 variable "frontend_subnet_id" {

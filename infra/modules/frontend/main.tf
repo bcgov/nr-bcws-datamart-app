@@ -355,3 +355,55 @@ resource "azurerm_cdn_frontdoor_security_policy" "frontend_fd_security_policy" {
     }
   }
 }
+
+resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
+  name                = "${var.app_name}-download-api-autoscale"
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  target_resource_id  = module.frontend_site.resource_id
+  enabled             = var.enable_frontend_autoscale
+  profile {
+    name = "default"
+    capacity {
+      default = 2
+      minimum = 1
+      maximum = var.frontend_autoscale_max
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.frontend_site.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "GreaterThan"
+        threshold          = 70
+      }
+      scale_action {
+        direction = "Increase"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
+      }
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.frontend_site.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "LessThan"
+        threshold          = 30
+      }
+      scale_action {
+        direction = "Decrease"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
+      }
+    }
+  }
+}

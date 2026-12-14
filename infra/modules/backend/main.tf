@@ -105,7 +105,7 @@ module "backend_site" {
         default = {
           file_system = {
             # "Off" hides container stdout and stderr from the portal Log stream, which is where Data API builder writes its logs.
-            level = "Verbose"
+            level = "${var.log_level}"
           }
         }
       }
@@ -219,7 +219,7 @@ module "download_api_site" {
       application_logs = {
         default = {
           file_system = {
-            level = "Verbose"
+            level = "${var.log_level}"
           }
         }
       }
@@ -243,7 +243,7 @@ resource "azurerm_cdn_frontdoor_origin_group" "backend_origin_group" {
   count                    = var.enable_frontdoor ? 1 : 0
   name                     = "${var.repo_name}-${var.app_env}-backend-origin-group"
   cdn_frontdoor_profile_id = var.backend_frontdoor_id
-  session_affinity_enabled = true
+  session_affinity_enabled = false
 
   load_balancing {
     sample_size                 = 4
@@ -269,7 +269,7 @@ resource "azurerm_cdn_frontdoor_origin_group" "download_link_origin_group" {
   count                    = var.enable_frontdoor ? 1 : 0
   name                     = "${var.repo_name}-${var.app_env}-download-link-origin-group"
   cdn_frontdoor_profile_id = var.backend_frontdoor_id
-  session_affinity_enabled = true
+  session_affinity_enabled = false
 
   load_balancing {
     sample_size                 = 4
@@ -364,6 +364,12 @@ resource "azurerm_cdn_frontdoor_route" "backend_route" {
     var.frontdoor_custom_domain_id
   ]
 
+  cache {
+    query_string_caching_behavior = "UseQueryString"
+    compression_enabled = true
+    content_types_to_compress = [ "application/json", "text/csv" ]
+  }
+
   supported_protocols    = ["Http", "Https"]
   patterns_to_match      = ["/api/*","/graphql","/mcp"]
   forwarding_protocol    = "HttpsOnly"
@@ -417,7 +423,7 @@ resource "azurerm_monitor_autoscale_setting" "backend_autoscale" {
     capacity {
       default = 2
       minimum = 1
-      maximum = 10
+      maximum = var.backend_autoscale_max
     }
     rule {
       metric_trigger {
@@ -441,6 +447,59 @@ resource "azurerm_monitor_autoscale_setting" "backend_autoscale" {
       metric_trigger {
         metric_name        = "CpuPercentage"
         metric_resource_id = module.backend_plan.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "LessThan"
+        threshold          = 30
+      }
+      scale_action {
+        direction = "Decrease"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
+      }
+    }
+  }
+}
+
+# Backend Autoscaler
+resource "azurerm_monitor_autoscale_setting" "download_api_autoscale" {
+  name                = "${var.app_name}-download-api-autoscale"
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  target_resource_id  = module.download_api_plan.resource_id
+  enabled             = var.enable_backend_autoscale
+  profile {
+    name = "default"
+    capacity {
+      default = 2
+      minimum = 1
+      maximum = var.download_api_autoscale_max
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.download_api_plan.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "GreaterThan"
+        threshold          = 70
+      }
+      scale_action {
+        direction = "Increase"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
+      }
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.download_api_plan.resource_id
         time_grain         = "PT1M"
         statistic          = "Average"
         time_window        = "PT5M"
