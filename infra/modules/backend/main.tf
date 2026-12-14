@@ -162,6 +162,7 @@ module "download_api_site" {
 
     DATAMART_GRAPHQL_URL = "https://${module.backend_site.resource_uri}/graphql"
     DATAMART_TIMEOUT_SECONDS = tostring(var.datamart_timeout_seconds)
+    DOWNLOAD_LINK_HOST = var.enable_frontdoor ? var.download_vanity_host : ""
     DOWNLOAD_SYNC_THRESHOLD  = tostring(var.download_sync_threshold)
     DOWNLOAD_PAGE_SIZE       = tostring(var.download_page_size)
     BC_NOTIFY_API_KEY        = var.bc_notify_api_key
@@ -183,6 +184,7 @@ module "download_api_site" {
     DOWNLOAD_QUEUE_CLIENT_ID = var.download_queue_identity_client_id
     DOWNLOAD_BLOB_CLIENT_ID = var.download_blob_identity_client_id
     DOWNLOAD_BLOB_CONTAINER_NAME = var.download_blob_container_name
+    DOWNLOAD_BLOB_HOST = var.download_blob_host
 
     DOWNLOAD_SCHEDULER_ENABLED = tostring(var.download_scheduler_enabled)
     DOWNLOAD_SCHEDULER_CRON = var.download_scheduler_cron
@@ -246,6 +248,19 @@ resource "azurerm_cdn_frontdoor_origin_group" "backend_download_origin_group" {
 
 }
 
+resource "azurerm_cdn_frontdoor_origin_group" "download_link_origin_group" {
+  count                    = var.enable_frontdoor ? 1 : 0
+  name                     = "${var.repo_name}-${var.app_env}-download-link-origin-group"
+  cdn_frontdoor_profile_id = var.backend_frontdoor_id
+  session_affinity_enabled = true
+
+  load_balancing {
+    sample_size                 = 4
+    successful_samples_required = 3
+  }
+
+}
+
 resource "azurerm_cdn_frontdoor_origin" "backend_app_service_origin" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-backend-origin"
@@ -276,6 +291,52 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_app_service_origin" {
   certificate_name_check_enabled = true
 }
 
+
+
+resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
+  count                         = var.enable_frontdoor ? 1 : 0
+  name                          = "${var.repo_name}-${var.app_env}-download-link-origin"
+  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.download_link_origin_group[0].id
+
+  host_name                      = var.download_blob_host
+  origin_host_header             = var.download_blob_host
+  http_port                      = 80
+  https_port                     = 443
+  enabled                        = true
+  priority                       = 1
+  weight                         = 1000
+  certificate_name_check_enabled = true
+
+  private_link {
+    request_message        = "Request access for Private Link Origin CDN Frontdoor"
+    target_type            = "blob"
+    location               = var.location
+    private_link_target_id = var.download_blob_storage_account_id
+  }
+}
+
+### Grant access to private link
+### Alternative, currently in use, is to grant private link access manually
+# data "azurerm_storage_account" "download_blob_storage_account" {
+#   name                     = substr(lower(replace("${var.app_name}st", "-", "")), 0, 24)
+#   resource_group_name      = azurerm_resource_group.storage.name
+# }
+
+# resource "azurerm_storage_account_network_rules" "example" {
+#   storage_account_id = azurerm_storage_account.download_blob_storage_account.id
+
+#   default_action             = "deny"
+
+#   private_link_access {
+#     endpoint_resource_id = azurerm_cdn_frontdoor_origin.backend_download_link_origin.id
+#   }
+
+#   private_link_access {
+#     endpoint_resource_id = module.download_api_site.resource_id
+#   }
+
+# }
+
 resource "azurerm_cdn_frontdoor_route" "backend_route" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-backend-fd"
@@ -305,6 +366,23 @@ resource "azurerm_cdn_frontdoor_route" "backend_download_route" {
 
   supported_protocols    = ["Http", "Https"]
   patterns_to_match      = ["/data-export"]
+  forwarding_protocol    = "HttpsOnly"
+  link_to_default_domain = true
+  https_redirect_enabled = true
+}
+
+resource "azurerm_cdn_frontdoor_route" "download_link_route" {
+  count                         = var.enable_frontdoor ? 1 : 0
+  name                          = "${var.repo_name}-${var.app_env}-download-link-fd"
+  cdn_frontdoor_endpoint_id     = var.frontdoor_endpoint_id
+  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.download_link_origin_group[0].id
+  cdn_frontdoor_origin_ids      = [azurerm_cdn_frontdoor_origin.backend_download_link_origin[0].id]
+  cdn_frontdoor_custom_domain_ids = [
+    var.frontdoor_custom_domain_id
+  ]
+
+  supported_protocols    = ["Http", "Https"]
+  patterns_to_match      = ["/datamart-packages/*"]
   forwarding_protocol    = "HttpsOnly"
   link_to_default_domain = true
   https_redirect_enabled = true
