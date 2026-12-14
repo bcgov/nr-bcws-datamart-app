@@ -178,8 +178,8 @@ variable "app_service_plan_download_api_worker_count" {
   default     = 1
 
   validation {
-    condition     = var.app_service_plan_worker_count >= 1
-    error_message = "app_service_plan_worker_count must be >= 1."
+    condition     = var.app_service_plan_download_api_worker_count >= 1
+    error_message = "app_service_plan_download_api_worker_count must be >= 1."
   }
 }
 

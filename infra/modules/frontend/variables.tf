@@ -75,7 +75,7 @@ variable "frontend_image" {
 
 variable "enable_frontend_autoscale" {
   description = "Whether to autoscale the frontend"
-  type        = boolean
+  type        = bool
   default    = true
 }
 
