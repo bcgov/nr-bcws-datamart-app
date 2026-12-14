@@ -122,6 +122,7 @@ module "frontend" {
   frontdoor_endpoint_id                 = var.enable_frontdoor ? module.frontdoor[0].endpoint_id : null
   frontend_frontdoor_resource_guid      = var.enable_frontdoor ? module.frontdoor[0].frontdoor_resource_guid : null
   frontend_image                        = var.frontend_image
+  frontend_autoscale_max                = var.frontend_autoscale_max
   frontend_subnet_id                    = module.network.app_service_subnet_id
   frontdoor_frontend_firewall_policy_id = var.enable_frontdoor ? module.frontdoor[0].firewall_policy_id : null
   frontdoor_custom_domain_id            = var.enable_frontdoor ? module.frontdoor[0].frontdoor_custom_domain_id : null
@@ -154,6 +155,8 @@ module "backend" {
   app_name                                = var.app_name
   app_service_sku_name_backend            = var.app_service_sku_name_backend
   app_service_sku_name_download_api       = var.app_service_sku_name_download_api
+  app_service_plan_worker_count           = var.app_service_plan_worker_count
+  app_service_plan_download_api_worker_count = var.app_service_plan_download_api_worker_count
   app_service_subnet_id                   = module.network.app_service_subnet_id
   appinsights_connection_string           = module.monitoring.appinsights_connection_string
   appinsights_instrumentation_key         = module.monitoring.appinsights_instrumentation_key

@@ -40,7 +40,7 @@ variable "common_tags" {
 variable "log_level" {
   description = "Log level"
   type = string
-  default = "debug"
+  default = "Error"
 }
 
 variable "container_registry_url" {

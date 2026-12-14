@@ -63,7 +63,7 @@ module "backend_site" {
     health_check_path                       = "/"
     ftps_state                              = "Disabled"
 
-    ip_restriction_default_action = "Allow"
+    ip_restriction_default_action = "Deny"
     ip_restriction                = local.backend_ip_restrictions
 
     application_stack = {
@@ -162,7 +162,7 @@ module "download_api_site" {
     health_check_path                       = "/actuator/health"
     ftps_state                              = "Disabled"
 
-    ip_restriction_default_action = "Allow"
+    ip_restriction_default_action = "Deny"
     ip_restriction                = local.backend_ip_restrictions
 
     application_stack = {
