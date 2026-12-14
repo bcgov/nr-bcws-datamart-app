@@ -41,3 +41,12 @@ jobs:
             ${{ matrix.build_context }}/
             .github/workflows/.builds.yml
           tag_fallback: latest
+
+        # Builder does not consistently detect changes to frontend html files - therefore, trigger automatically
+      - uses: bcgov/actions/builder@v0.17.1
+        with:
+          package: frontend
+          context: frontend
+          file: frontend.dockerfile
+          tags: ${{ inputs.tags }}
+          tag_fallback: latest
