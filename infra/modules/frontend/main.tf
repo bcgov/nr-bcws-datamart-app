@@ -363,7 +363,7 @@ resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
   name                = "${var.app_name}-download-api-autoscale"
   resource_group_name = var.resource_group_name
   location            = var.location
-  target_resource_id  = module.frontend_site.frontend_plan
+  target_resource_id  = module.frontend_plan.resource_id
   enabled             = var.enable_frontend_autoscale
   profile {
     name = "default"
@@ -375,7 +375,7 @@ resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
     rule {
       metric_trigger {
         metric_name        = "CpuPercentage"
-        metric_resource_id = module.frontend_site.frontend_plan
+        metric_resource_id = module.frontend_plan.resource_id
         time_grain         = "PT1M"
         statistic          = "Average"
         time_window        = "PT5M"
@@ -393,7 +393,7 @@ resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
     rule {
       metric_trigger {
         metric_name        = "CpuPercentage"
-        metric_resource_id = module.frontend_site.frontend_plan
+        metric_resource_id = module.frontend_plan.resource_id
         time_grain         = "PT1M"
         statistic          = "Average"
         time_window        = "PT5M"
