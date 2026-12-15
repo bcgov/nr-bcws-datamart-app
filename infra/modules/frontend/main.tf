@@ -34,6 +34,7 @@ module "frontend_site" {
   parent_id                = var.resource_group_id
   location                 = var.location
   os_type                  = "Linux"
+
   service_plan_resource_id = module.frontend_plan.resource_id
 
   https_only                = true
@@ -43,6 +44,8 @@ module "frontend_site" {
     system_assigned = true
   }
 
+  # Enabled so that the access restrictions below decide who can call the API. When this is disabled,
+  # Azure rejects all public traffic and ignores the IP rules.
   public_network_access_enabled = true
 
   site_config = {
@@ -360,7 +363,7 @@ resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
   name                = "${var.app_name}-download-api-autoscale"
   resource_group_name = var.resource_group_name
   location            = var.location
-  target_resource_id  = module.frontend_site.resource_id
+  target_resource_id  = module.frontend_site.frontend_plan
   enabled             = var.enable_frontend_autoscale
   profile {
     name = "default"
@@ -372,7 +375,7 @@ resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
     rule {
       metric_trigger {
         metric_name        = "CpuPercentage"
-        metric_resource_id = module.frontend_site.resource_id
+        metric_resource_id = module.frontend_site.frontend_plan
         time_grain         = "PT1M"
         statistic          = "Average"
         time_window        = "PT5M"
@@ -390,7 +393,7 @@ resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
     rule {
       metric_trigger {
         metric_name        = "CpuPercentage"
-        metric_resource_id = module.frontend_site.resource_id
+        metric_resource_id = module.frontend_site.frontend_plan
         time_grain         = "PT1M"
         statistic          = "Average"
         time_window        = "PT5M"
