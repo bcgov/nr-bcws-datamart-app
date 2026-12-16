@@ -360,7 +360,7 @@ resource "azurerm_cdn_frontdoor_security_policy" "frontend_fd_security_policy" {
 }
 
 resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
-  name                = "${var.app_name}-download-api-autoscale"
+  name                = "${var.app_name}-frontend-autoscale"
   resource_group_name = var.resource_group_name
   location            = var.location
   target_resource_id  = module.frontend_plan.resource_id
