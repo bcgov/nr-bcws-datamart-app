@@ -230,24 +230,24 @@
       "fields": [
         {
           "name": "HOURLY_WEATHER_MEAS_GUID",
-          "description": "HOURLY_WEATHER_MEAS_GUID is a unique identifier for the record.",
+          "description": "A unique identifier for the record.",
           "primary-key": true
         },
         {
           "name": "WEATHER_STATION_GUID",
-          "description": "WEATHER_STATION_GUID: Is a foreign key to WEATHER_STATION: Weather Station is a list of weather stations setup and maintained across the province of BC. The weather stations contain multiple instruments for measuring varying aspects of meteorology used to produce weather forecasts."
+          "description": "A foreign key to WEATHER_STATION: Weather Station is a list of weather stations setup and maintained across the province of BC. The weather stations contain multiple instruments for measuring varying aspects of meteorology used to produce weather forecasts."
         },
         {
           "name": "WEATHER_TIMESTAMP_MSEC",
-          "description": "Weather Timestamp MSec is the date and time a weather measurement is collected as measured by milliseconds since epoch."
+          "description": "The date and time a weather measurement is collected as measured by milliseconds since epoch."
         },
         {
           "name": "WEATHER_TIMESTAMP",
-          "description": "Weather Timestamp is the UTC timestamp of when the weather measurement was taken. The Weather Timestamp MSec column is the source of truth for the Weather Timestamp column. The UTC Timestamp is needed for compatibility with Jaspersoft reporting and GeoServer which cannot handle milliseconds past epoch."
+          "description": "The UTC timestamp of when the weather measurement was taken. The Weather Timestamp MSec column is the source of truth for the Weather Timestamp column. The UTC Timestamp is needed for compatibility with Jaspersoft reporting and GeoServer which cannot handle milliseconds past epoch."
         },
         {
           "name": "HOURLY_MEASUREMENT_TYPE_CODE",
-          "description": "HOURLY_MEASUREMENT_TYPE_CODE: Is a foreign key to HOURLY_MEASUREMENT_TYPE_CODE: Measurement Type Code describes the types of measurements that can be collected. It correlates to the original Data Status Code in the old system. Values are: - Actual - Forecast - Estimate - Edited Actual - Test - Startup - Deleted - Manual - Substitution - missing - Substitution - invalid - Substitution - partial."
+          "description": "A foreign key to HOURLY_MEASUREMENT_TYPE_CODE: Measurement Type Code describes the types of measurements that can be collected. It correlates to the original Data Status Code in the old system. Values are: - Actual - Forecast - Estimate - Edited Actual - Test - Startup - Deleted - Manual - Substitution - missing - Substitution - invalid - Substitution - partial."
         },
         {
           "name": "HOURLY_MEASUREMENT_TYPE_DESC",
@@ -255,7 +255,7 @@
         },
         {
           "name": "TEMPERATURE",
-          "description": "Temperature is the temperature measured in degrees Celsius by the weather station."
+          "description": "The temperature measured in degrees Celsius by the weather station."
         },
         {
           "name": "BAROMETRIC_PRESSURE",
@@ -263,43 +263,43 @@
         },
         {
           "name": "RELATIVE_HUMIDITY",
-          "description": "Relative Humidity is a measure of the relative humidity by the weather station."
+          "description": "A measure of the relative humidity by the weather station."
         },
         {
           "name": "PRECIPITATION",
-          "description": "Precipitation is a measure of precipitation by the weather station. In meteorology, precipitation is any product of the condensation of atmospheric water vapour that falls under gravity. The main forms of precipitation include drizzle, rain, sleet, snow, graupel and hail."
+          "description": "A measure of precipitation by the weather station. In meteorology, precipitation is any product of the condensation of atmospheric water vapour that falls under gravity. The main forms of precipitation include drizzle, rain, sleet, snow, graupel and hail."
         },
         {
           "name": "WIND_SPEED",
-          "description": "Wind Speed is a measure of wind speed in kilometres/hour by the weather station."
+          "description": "A measure of wind speed in kilometres/hour by the weather station."
         },
         {
           "name": "WIND_DIRECTION_DEGREES",
-          "description": "Wind Direction Degrees is the direction the wind measured in degrees as measured by the weather station. Values fall within the range 0.0 - 359.0."
+          "description": "The direction the wind measured in degrees as measured by the weather station. Values fall within the range 0.0 - 359.0."
         },
         {
           "name": "FINE_FUEL_MOISTURE_CODE",
-          "description": "Fine Fuel Moisture Code (FFMC) is a measure of the moisture content (dryness) of the smallest forest fuels (surface litter, leaves, needles, small twigs, etc). It shows the relative ease of ignition and flammability of fine fuels. The moisture content of the fine fuels is very sensitive to the weather. Even a day of rain, or of fine and windy weather, will significantly affect the FFMC rating. Measured values translate as: 0-76 : Low 77-84: Moderate 85-88: High 89-91: Very High 92+: Extreme."
+          "description": "A measure of the moisture content (dryness) of the smallest forest fuels (surface litter, leaves, needles, small twigs, etc). It shows the relative ease of ignition and flammability of fine fuels. The moisture content of the fine fuels is very sensitive to the weather. Even a day of rain, or of fine and windy weather, will significantly affect the FFMC rating. Measured values translate as: 0-76 : Low 77-84: Moderate 85-88: High 89-91: Very High 92+: Extreme."
         },
         {
           "name": "FIRE_WEATHER_INDEX",
-          "description": "Fire Weather Index is calculated from the Initial Spread Index and a measure called BUI (Build-Up Index), and provides a numerical rating of the likely intensity of a fire. Values are: 0-4.5 : Low 4.5-10.5: Moderate 10.5-18.5: High 18.5-29.5: Very High 29.5+: Extreme."
+          "description": "Calculated from the Initial Spread Index and a measure called BUI (Build-Up Index), and provides a numerical rating of the likely intensity of a fire. Values are: 0-4.5 : Low 4.5-10.5: Moderate 10.5-18.5: High 18.5-29.5: Very High 29.5+: Extreme."
         },
         {
           "name": "INITIAL_SPREAD_INDEX",
-          "description": "Initial Spread Index indicates the rate fire will spread in its early stages. It is calculated from the FFMC rating and the wind factor. A high rating indicates a high rate of spread. Measured values translate as: 0-1.5 : Low 2-4: Moderate 5-8: High 9-15: Very High 16+: Extreme."
+          "description": "Indicates the rate fire will spread in its early stages. It is calculated from the FFMC rating and the wind factor. A high rating indicates a high rate of spread. Measured values translate as: 0-1.5 : Low 2-4: Moderate 5-8: High 9-15: Very High 16+: Extreme."
         },
         {
           "name": "OBSERVATION_VALID_IND",
-          "description": "Observation Valid Ind indicates whether one or more weather observations is within an acceptable range of values (Y) or is outside of a valid range (N). Observations outside of an acceptable range indicate that one or more sensors are not working properly."
+          "description": "Indicates whether one or more weather observations is within an acceptable range of values (Y) or is outside of a valid range (N). Observations outside of an acceptable range indicate that one or more sensors are not working properly."
         },
         {
           "name": "OBSERVATION_VALID_COMMENT",
-          "description": "Observation Valid Comment are comments provided that describe issues with one or more sensors that are affecting observations."
+          "description": "Comments provided that describe issues with one or more sensors that are affecting observations."
         },
         {
           "name": "ADJUSTED_WIND_SPEED",
-          "description": "Adjusted Wind Speed is an adjusted measure of wind speed in kilometres/hour by the weather station. The measurement is adjusted by the mast height of the wind measuring sensor on the weather station."
+          "description": "An adjusted measure of wind speed in kilometres/hour by the weather station. The measurement is adjusted by the mast height of the wind measuring sensor on the weather station."
         },
         {
           "name": "BATTERY_SUPPLY_CURRENT",
@@ -443,15 +443,15 @@
         },
         {
           "name": "ARCHIVED_IND",
-          "description": "Archived Ind indicates whether the measurement is archived (Y) or not (N). Archived records are not to be used for any operational purpose after the fact. It allows for external model data to be added that the forecasters can utilize or dismiss as needed."
+          "description": "Indicates whether the measurement is archived (Y) or not (N). Archived records are not to be used for any operational purpose after the fact. It allows for external model data to be added that the forecasters can utilize or dismiss as needed."
         },
         {
           "name": "LAST_UPDATED_TIMESTAMP_MSEC",
-          "description": "Last Updated Timestamp MSec is the last date and time the record was updated as measured by milliseconds since epoch."
+          "description": "The last date and time the record was updated as measured by milliseconds since epoch."
         },
         {
           "name": "LAST_UPDATED_TIMESTAMP",
-          "description": "Last Updated Timestamp is the UTC timestamp of when the record was last updated. The Last Updated Timestamp MSec column is the source of truth for the Last Updated Timestamp column. The UTC Timestamp is needed for compatibility with Jaspersoft reporting and GeoServer which cannot handle milliseconds past epoch."
+          "description": "The UTC timestamp of when the record was last updated. The Last Updated Timestamp MSec column is the source of truth for the Last Updated Timestamp column. The UTC Timestamp is needed for compatibility with Jaspersoft reporting and GeoServer which cannot handle milliseconds past epoch."
         }
       ],
       "relationships": {
