@@ -64,7 +64,7 @@
     "daily_weather": {
       "source": {
         "object": "dbo.CURATED_DAILY_WEATHER_MEASUREMENT",
-        "type": "table"
+        "type": "view"
       },
       "fields": [
         {
@@ -225,7 +225,7 @@
     "hourly_weather": {
       "source": {
         "object": "dbo.CURATED_HOURLY_WEATHER_MEASUREMENT",
-        "type": "table"
+        "type": "view"
       },
       "fields": [
         {
@@ -482,7 +482,7 @@
     "weather_stations": {
       "source": {
         "object": "dbo.CURATED_WEATHER_STATION",
-        "type": "table"
+        "type": "view"
       },
       "fields": [
         {
