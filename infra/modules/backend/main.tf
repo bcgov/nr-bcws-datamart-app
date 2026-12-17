@@ -345,7 +345,7 @@ data "azurerm_storage_account" "download_blob_storage_account" {
 resource "azurerm_storage_account_network_rules" "private_link_access" {
   storage_account_id = data.azurerm_storage_account.download_blob_storage_account.id
 
-  default_action             = "deny"
+  default_action             = "Deny"
 
   virtual_network_subnet_ids = [var.backend_subnet_id]
 
