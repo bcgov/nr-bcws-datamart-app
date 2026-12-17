@@ -332,22 +332,26 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   }
 }
 
-### Grant access to private link
-### Alternative, currently in use, is to grant private link access manually
+### Grant access to private link and download API
+data "azurerm_resource_group" "storage" {
+  name     = "${var.app_name}-storage"
+  location = var.location
+}
+
 data "azurerm_storage_account" "download_blob_storage_account" {
   name                     = substr(lower(replace("${var.app_name}st", "-", "")), 0, 24)
-  resource_group_name      = azurerm_resource_group.storage.name
+  resource_group_name      = data.azurerm_resource_group.storage.name
 }
 
 resource "azurerm_storage_account_network_rules" "private_link_access" {
-  storage_account_id = azurerm_storage_account.download_blob_storage_account.id
+  storage_account_id = data.azurerm_storage_account.download_blob_storage_account.id
 
   default_action             = "deny"
 
   virtual_network_subnet_ids = [var.backend_subnet_id]
 
   private_link_access {
-    endpoint_resource_id = azurerm_cdn_frontdoor_origin.backend_download_link_origin.id
+    endpoint_resource_id = azurerm_cdn_frontdoor_origin.backend_download_link_origin[0].id
   }
 
   private_link_access {
