@@ -349,10 +349,6 @@ resource "azurerm_storage_account_network_rules" "private_link_access" {
 
   virtual_network_subnet_ids = [var.backend_subnet_id]
 
-  private_link_access {
-    endpoint_resource_id = azurerm_cdn_frontdoor_origin.backend_download_link_origin[0].id
-  }
-
 }
 
 resource "azurerm_cdn_frontdoor_route" "backend_route" {
