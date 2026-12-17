@@ -332,25 +332,6 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   }
 }
 
-### Grant access to private link and download API
-data "azurerm_resource_group" "storage" {
-  name     = "${var.app_name}-storage"
-}
-
-data "azurerm_storage_account" "download_blob_storage_account" {
-  name                     = substr(lower(replace("${var.app_name}st", "-", "")), 0, 24)
-  resource_group_name      = data.azurerm_resource_group.storage.name
-}
-
-resource "azurerm_storage_account_network_rules" "private_link_access" {
-  storage_account_id = data.azurerm_storage_account.download_blob_storage_account.id
-
-  default_action             = "Deny"
-
-  virtual_network_subnet_ids = [var.backend_subnet_id]
-
-}
-
 resource "azurerm_cdn_frontdoor_route" "backend_route" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-backend-fd"

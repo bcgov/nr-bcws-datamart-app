@@ -143,6 +143,7 @@ module "storage" {
   app_env             = var.app_env
   location            = var.location
   common_tags         = var.common_tags
+  app_service_subnet  = module.network.app_service_subnet_id
 }
 
 module "backend" {

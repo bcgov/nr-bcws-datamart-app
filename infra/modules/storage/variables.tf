@@ -14,3 +14,8 @@ variable "common_tags" {
   type    = map(string)
   default = {}
 }
+
+variable "app_service_subnet" {
+  description = "App service subnet ID, needed to allow apps to access storage"
+  type = string
+}
