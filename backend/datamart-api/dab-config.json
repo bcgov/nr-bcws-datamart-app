@@ -63,8 +63,8 @@
   "entities": {
     "daily_weather": {
       "source": {
-        "object": "dbo.DAILY_WEATHER_MEASUREMENT",
-        "type": "table"
+        "object": "dbo.CURATED_DAILY_WEATHER_MEASUREMENT_VW",
+        "type": "view"
       },
       "fields": [
         {
@@ -224,8 +224,8 @@
     },
     "hourly_weather": {
       "source": {
-        "object": "dbo.HOURLY_WEATHER_MEASUREMENT",
-        "type": "table"
+        "object": "dbo.CURATED_HOURLY_WEATHER_MEASUREMENT_VW",
+        "type": "view"
       },
       "fields": [
         {
@@ -481,8 +481,8 @@
     },
     "weather_stations": {
       "source": {
-        "object": "dbo.WEATHER_STATION",
-        "type": "table"
+        "object": "dbo.CURATED_WEATHER_STATION_VW",
+        "type": "view"
       },
       "fields": [
         {
