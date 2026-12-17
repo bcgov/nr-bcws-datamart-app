@@ -335,7 +335,6 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
 ### Grant access to private link and download API
 data "azurerm_resource_group" "storage" {
   name     = "${var.app_name}-storage"
-  location = var.location
 }
 
 data "azurerm_storage_account" "download_blob_storage_account" {
