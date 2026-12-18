@@ -15,6 +15,10 @@
       "enabled": true,
       "ttl-seconds": 3600
     },
+    "compression": {
+      "enabled": true,
+      "mime-types": ["application/json", "text/csv"]
+    },
     "rest": {
       "enabled": true,
       "path": "/api",

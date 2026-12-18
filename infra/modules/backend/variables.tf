@@ -99,8 +99,6 @@ variable "bc_notify_download_failure_template_id" {
   default     = ""
 }
 
-
-
 variable "datamart_timeout_seconds" {
   description = "Timeout in seconds for calls to Datamart API."
   type        = number
@@ -119,8 +117,20 @@ variable "app_name" {
   nullable    = false
 }
 
+variable "log_level" {
+  description = "Log level"
+  type = string
+  default = "debug"
+}
+
 variable "app_service_sku_name_backend" {
   description = "The SKU name for the backend App Service plan."
+  type        = string
+  nullable    = false
+}
+
+variable "app_service_sku_name_download_api" {
+  description = "The SKU name for the download api App Service plan."
   type        = string
   nullable    = false
 }
@@ -146,6 +156,30 @@ variable "app_service_plan_worker_count" {
   validation {
     condition     = var.app_service_plan_worker_count >= 1
     error_message = "app_service_plan_worker_count must be >= 1."
+  }
+}
+
+variable "app_service_plan_download_api_worker_count" {
+  description = <<-EOT
+  Download API App Service Plan worker count (instance count).
+
+  Why this exists:
+  - The AVM App Service Plan (serverfarm) module can default to multiple workers.
+  - For Basic tiers (e.g., B1), requesting multiple workers can trigger Azure capacity/conflict errors (e.g., 409) depending on region/quota/availability.
+
+  Recommended default:
+  - Keep this at 1 for Basic SKUs unless you explicitly need more instances.
+
+  References:
+  - AVM serverfarm module: https://registry.terraform.io/modules/Azure/avm-res-web-serverfarm/azurerm/1.0.0
+  - AzureRM Service Plan worker_count: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/service_plan#worker_count
+  EOT
+  type        = number
+  default     = 1
+
+  validation {
+    condition     = var.app_service_plan_download_api_worker_count >= 1
+    error_message = "app_service_plan_download_api_worker_count must be >= 1."
   }
 }
 
@@ -175,6 +209,17 @@ variable "enable_backend_autoscale" {
   default     = true
 }
 
+variable "backend_autoscale_max" {
+  description = "Maximum number of backend instances to run"
+  type = number
+  default = 10
+}
+
+variable "download_api_autoscale_max" {
+  description = "Maximum number of download API instances to run"
+  type = number
+  default = 10
+}
 variable "backend_subnet_id" {
   description = "The subnet ID for the backend App Service."
   type        = string

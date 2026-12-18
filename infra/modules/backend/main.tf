@@ -16,6 +16,23 @@ module "backend_plan" {
   enable_telemetry = var.enable_telemetry
 }
 
+module "download_api_plan" {
+  source  = "Azure/avm-res-web-serverfarm/azurerm"
+  version = "2.0.8"
+
+  name                   = "${var.app_name}-download-api-asp"
+  parent_id              = var.resource_group_id
+  location               = var.location
+  os_type                = "Linux"
+  sku_name               = var.app_service_sku_name_download_api
+  worker_count           = var.app_service_plan_download_api_worker_count
+  zone_balancing_enabled = false
+  tags                   = var.common_tags
+
+  enable_telemetry = var.enable_telemetry
+}
+
+
 module "backend_site" {
   source  = "Azure/avm-res-web-site/azurerm"
   version = "0.24.1"
@@ -46,7 +63,7 @@ module "backend_site" {
     health_check_path                       = "/"
     ftps_state                              = "Disabled"
 
-    ip_restriction_default_action = "Allow"
+    ip_restriction_default_action = "Deny"
     ip_restriction                = local.backend_ip_restrictions
 
     application_stack = {
@@ -88,7 +105,7 @@ module "backend_site" {
         default = {
           file_system = {
             # "Off" hides container stdout and stderr from the portal Log stream, which is where Data API builder writes its logs.
-            level = "Verbose"
+            level = var.log_level
           }
         }
       }
@@ -145,7 +162,7 @@ module "download_api_site" {
     health_check_path                       = "/actuator/health"
     ftps_state                              = "Disabled"
 
-    ip_restriction_default_action = "Allow"
+    ip_restriction_default_action = "Deny"
     ip_restriction                = local.backend_ip_restrictions
 
     application_stack = {
@@ -202,7 +219,7 @@ module "download_api_site" {
       application_logs = {
         default = {
           file_system = {
-            level = "Verbose"
+            level = var.log_level
           }
         }
       }
@@ -226,7 +243,7 @@ resource "azurerm_cdn_frontdoor_origin_group" "backend_origin_group" {
   count                    = var.enable_frontdoor ? 1 : 0
   name                     = "${var.repo_name}-${var.app_env}-backend-origin-group"
   cdn_frontdoor_profile_id = var.backend_frontdoor_id
-  session_affinity_enabled = true
+  session_affinity_enabled = false
 
   load_balancing {
     sample_size                 = 4
@@ -252,7 +269,7 @@ resource "azurerm_cdn_frontdoor_origin_group" "download_link_origin_group" {
   count                    = var.enable_frontdoor ? 1 : 0
   name                     = "${var.repo_name}-${var.app_env}-download-link-origin-group"
   cdn_frontdoor_profile_id = var.backend_frontdoor_id
-  session_affinity_enabled = true
+  session_affinity_enabled = false
 
   load_balancing {
     sample_size                 = 4
@@ -315,28 +332,6 @@ resource "azurerm_cdn_frontdoor_origin" "backend_download_link_origin" {
   }
 }
 
-### Grant access to private link
-### Alternative, currently in use, is to grant private link access manually
-# data "azurerm_storage_account" "download_blob_storage_account" {
-#   name                     = substr(lower(replace("${var.app_name}st", "-", "")), 0, 24)
-#   resource_group_name      = azurerm_resource_group.storage.name
-# }
-
-# resource "azurerm_storage_account_network_rules" "example" {
-#   storage_account_id = azurerm_storage_account.download_blob_storage_account.id
-
-#   default_action             = "deny"
-
-#   private_link_access {
-#     endpoint_resource_id = azurerm_cdn_frontdoor_origin.backend_download_link_origin.id
-#   }
-
-#   private_link_access {
-#     endpoint_resource_id = module.download_api_site.resource_id
-#   }
-
-# }
-
 resource "azurerm_cdn_frontdoor_route" "backend_route" {
   count                         = var.enable_frontdoor ? 1 : 0
   name                          = "${var.repo_name}-${var.app_env}-backend-fd"
@@ -346,6 +341,12 @@ resource "azurerm_cdn_frontdoor_route" "backend_route" {
   cdn_frontdoor_custom_domain_ids = [
     var.frontdoor_custom_domain_id
   ]
+
+  cache {
+    query_string_caching_behavior = "UseQueryString"
+    compression_enabled = true
+    content_types_to_compress = [ "application/json", "text/csv" ]
+  }
 
   supported_protocols    = ["Http", "Https"]
   patterns_to_match      = ["/api/*","/graphql","/mcp"]
@@ -400,7 +401,7 @@ resource "azurerm_monitor_autoscale_setting" "backend_autoscale" {
     capacity {
       default = 2
       minimum = 1
-      maximum = 10
+      maximum = var.backend_autoscale_max
     }
     rule {
       metric_trigger {
@@ -424,6 +425,59 @@ resource "azurerm_monitor_autoscale_setting" "backend_autoscale" {
       metric_trigger {
         metric_name        = "CpuPercentage"
         metric_resource_id = module.backend_plan.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "LessThan"
+        threshold          = 30
+      }
+      scale_action {
+        direction = "Decrease"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
+      }
+    }
+  }
+}
+
+# Backend Autoscaler
+resource "azurerm_monitor_autoscale_setting" "download_api_autoscale" {
+  name                = "${var.app_name}-download-api-autoscale"
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  target_resource_id  = module.download_api_plan.resource_id
+  enabled             = var.enable_backend_autoscale
+  profile {
+    name = "default"
+    capacity {
+      default = 2
+      minimum = 1
+      maximum = var.download_api_autoscale_max
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.download_api_plan.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "GreaterThan"
+        threshold          = 70
+      }
+      scale_action {
+        direction = "Increase"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
+      }
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.download_api_plan.resource_id
         time_grain         = "PT1M"
         statistic          = "Average"
         time_window        = "PT5M"

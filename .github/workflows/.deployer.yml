@@ -130,6 +130,12 @@ jobs:
           echo "TF_VAR_vnet_name=${{ secrets.VNET_NAME }}" >> "$GITHUB_ENV"
           echo "TF_VAR_vnet_address_space=${{ secrets.VNET_ADDRESS_SPACE }}" >> "$GITHUB_ENV"
 
+          echo "TF_VAR_app_service_sku_name_backend=${{ vars.APP_SERVICE_SKU_NAME_BACKEND }}" >> "$GITHUB_ENV"
+          echo "TF_VAR_app_service_sku_name_download_api=${{ vars.APP_SERVICE_SKU_NAME_DOWNLOAD_API }}" >> "$GITHUB_ENV"
+          echo "TF_VAR_app_service_sku_name_frontend=${{ vars.APP_SERVICE_SKU_NAME_FRONTEND }}" >> "$GITHUB_ENV"
+          echo "TF_VAR_app_service_plan_worker_count=${{ vars.APP_SERVICE_PLAN_WORKER_COUNT }}" >> "$GITHUB_ENV"
+          echo "TF_VAR_app_service_plan_download_api_worker_count=${{ vars.APP_SERVICE_PLAN_DOWNLOAD_API_WORKER_COUNT }}" >> "$GITHUB_ENV"
+
           echo "TF_VAR_datamart_api_image=ghcr.io/${{ github.repository }}/datamart-api:${{ inputs.tag }}" >> "$GITHUB_ENV"
           echo "TF_VAR_download_api_image=ghcr.io/${{ github.repository }}/download-api:${{ inputs.tag }}" >> "$GITHUB_ENV"
           echo "TF_VAR_datamart_timeout_seconds=${{ vars.DATAMART_TIMEOUT_SECONDS }}" >> "$GITHUB_ENV"

@@ -17,6 +17,14 @@ resource "azurerm_storage_account" "app" {
   min_tls_version          = "TLS1_2"
   
   tags = var.common_tags
+
+}
+
+resource "azurerm_storage_account_network_rules" "app" {
+  storage_account_id = azurerm_storage_account.app.id
+
+  default_action             = "Deny"
+  virtual_network_subnet_ids = [ var.app_service_subnet ]
 }
 
 resource "azurerm_storage_queue" "download_jobs" {

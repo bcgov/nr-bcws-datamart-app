@@ -34,6 +34,7 @@ module "frontend_site" {
   parent_id                = var.resource_group_id
   location                 = var.location
   os_type                  = "Linux"
+
   service_plan_resource_id = module.frontend_plan.resource_id
 
   https_only                = true
@@ -43,13 +44,15 @@ module "frontend_site" {
     system_assigned = true
   }
 
+  # Enabled so that the access restrictions below decide who can call the API. When this is disabled,
+  # Azure rejects all public traffic and ignores the IP rules.
   public_network_access_enabled = true
 
   site_config = {
     always_on                               = true
     container_registry_use_managed_identity = local.frontend_registry_is_acr
     minimum_tls_version                     = "1.3"
-    health_check_path                       = "/"
+    health_check_path                       = "/health"
     ftps_state                              = "Disabled"
 
     ip_restriction_default_action = var.enable_frontdoor ? "Deny" : "Allow"
@@ -90,7 +93,7 @@ module "frontend_site" {
       application_logs = {
         default = {
           file_system = {
-            level = "Off"
+            level = var.log_level
           }
         }
       }
@@ -351,6 +354,58 @@ resource "azurerm_cdn_frontdoor_security_policy" "frontend_fd_security_policy" {
           cdn_frontdoor_domain_id = var.frontdoor_custom_domain_id
         }
         patterns_to_match = ["/*"]
+      }
+    }
+  }
+}
+
+resource "azurerm_monitor_autoscale_setting" "frontend_autoscale" {
+  name                = "${var.app_name}-frontend-autoscale"
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  target_resource_id  = module.frontend_plan.resource_id
+  enabled             = var.enable_frontend_autoscale
+  profile {
+    name = "default"
+    capacity {
+      default = 2
+      minimum = 1
+      maximum = var.frontend_autoscale_max
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.frontend_plan.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "GreaterThan"
+        threshold          = 70
+      }
+      scale_action {
+        direction = "Increase"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
+      }
+    }
+    rule {
+      metric_trigger {
+        metric_name        = "CpuPercentage"
+        metric_resource_id = module.frontend_plan.resource_id
+        time_grain         = "PT1M"
+        statistic          = "Average"
+        time_window        = "PT5M"
+        time_aggregation   = "Average"
+        operator           = "LessThan"
+        threshold          = 30
+      }
+      scale_action {
+        direction = "Decrease"
+        type      = "ChangeCount"
+        value     = "1"
+        cooldown  = "PT1M"
       }
     }
   }
